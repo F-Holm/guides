@@ -9,7 +9,7 @@ A guide to modern C++ (C++23): the language, two toolchains (GCC and LLVM), two 
 | Tool | Used for |
 |------|----------|
 | `g++`, `clang++` | GCC and LLVM compilers |
-| `make`, `cmake` ≥ 3.24, `ninja` | build systems |
+| `make`, `cmake` ≥ 3.25, `ninja` | build systems |
 | `gdb`, `lldb` | debuggers (with STL pretty-printers) |
 | `clang-tidy`, `clang-format`, `valgrind` | static analysis, formatting, memory checking |
 | vcpkg, Conan 2 | package managers |
