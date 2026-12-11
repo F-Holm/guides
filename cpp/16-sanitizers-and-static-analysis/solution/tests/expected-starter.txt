@@ -1,0 +1,21 @@
+# The findings `make matrix` must reproduce on ../starter: "program tool".
+greet address
+greet thread
+greet valgrind
+greet warnings
+greet clang-tidy
+greet cppcheck
+team clang-tidy
+average undefined
+podium address
+podium libdebug
+ready thread
+ready valgrind
+import address
+import valgrind
+import clang-tidy
+meter valgrind
+meter warnings
+meter clang-sa
+meter clang-tidy
+meter cppcheck

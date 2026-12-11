@@ -117,7 +117,7 @@ All solutions use C++23 (`-std=c++23`) and are tested with GCC 15 and Clang 21.
 | 13 | [Filesystem and I/O](13-filesystem-and-io/theory.md) | paths, directory walks, metadata, `error_code` vs exceptions, text and binary streams, `std::format` |
 | 14 | [Testing with GoogleTest](14-testing-with-googletest/theory.md) | GoogleTest: assertions, fixtures, parameterized and death tests; gMock; FetchContent; `gtest_discover_tests`; coverage |
 | 15 | [Debugging with gdb and lldb](15-debugging-with-gdb-and-lldb/theory.md) | gdb with g++ and lldb with clang++: exceptions, pretty-printers, templates and overloads, vtables and slicing, attaching, core dumps |
-| 16 | Sanitizers and static analysis | ASan, UBSan, TSan, clang-tidy |
+| 16 | [Sanitizers and static analysis](16-sanitizers-and-static-analysis/theory.md) | ASan, UBSan, TSan, libstdc++ assertions and debug mode, valgrind, warnings, clang analyzer, clang-tidy, cppcheck |
 | 17 | Sockets with RAII | wrapping POSIX sockets in RAII types |
 | 18 | Asynchronous server with Asio | `io_context`, async operations, coroutines |
 | 19 | HTTP server | parsing HTTP/1.1, serving files with Asio |
