@@ -1,0 +1,17 @@
+# Cargo build output
+target/
+
+# Generated keys and certificates
+*.pem
+*.key
+*.crt
+
+# Debugging artifacts
+core
+core.*
+*.dSYM/
+
+# Editors
+.vscode/
+.idea/
+*.swp

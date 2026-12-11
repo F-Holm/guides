@@ -1,0 +1,84 @@
+# Rust
+
+> **Status: planned.** This README lists the dependencies and the planned exercises. The exercises will follow the same layout as the [C guide](../c/README.md), with a Cargo project in each `solution/`.
+
+A guide to Rust (edition 2024): the language, Cargo and the crates ecosystem, testing, debugging, async networking with tokio and axum, cryptography with RustCrypto, and TLS with rustls.
+
+## Dependencies
+
+| Tool | Used for |
+|------|----------|
+| `rustup` | installing and updating the toolchain |
+| `cargo`, `rustc` | build system, package manager and compiler |
+| `clippy`, `rustfmt` | linting and formatting |
+| `gdb`, `lldb` (`rust-gdb`, `rust-lldb`) | debuggers with Rust pretty-printers |
+| a C toolchain, `pkg-config` | linking, and the FFI exercise |
+| `cargo-nextest`, `cargo-audit`, `tokio-console` | faster tests, vulnerability checks, async debugging |
+| `openssl` CLI, `curl`, `netcat` | testing crypto output and servers |
+
+Crates (tokio, axum, serde, clap, sha2, aes-gcm, ed25519-dalek, rustls, ...) are downloaded by Cargo; nothing to install by hand.
+
+### Install
+
+**Debian / Ubuntu / WSL2**
+
+```sh
+sudo apt update
+sudo apt install build-essential pkg-config gdb lldb openssl curl netcat-openbsd
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+**Fedora**
+
+```sh
+sudo dnf install gcc make pkgconf-pkg-config gdb lldb openssl curl nmap-ncat
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+**macOS** (Homebrew)
+
+```sh
+xcode-select --install          # linker and lldb
+brew install rustup && rustup-init
+```
+
+**Components and tools** (all platforms)
+
+```sh
+rustup component add clippy rustfmt rust-src
+cargo install cargo-nextest cargo-audit tokio-console
+```
+
+### Check your setup
+
+```sh
+rustc --version && cargo --version && cargo clippy --version
+rust-gdb --version && rust-lldb --version
+```
+
+## Planned exercises
+
+| # | Exercise | Topics |
+|---|----------|--------|
+| 01 | Cargo basics | `cargo new/build/run`, profiles, `Cargo.toml`, `Cargo.lock` |
+| 02 | Ownership and borrowing | moves, references, the borrow checker, slices |
+| 03 | Structs, enums and pattern matching | `Option`, `match`, `if let`, methods |
+| 04 | Error handling | `Result`, `?`, custom errors, `thiserror` and `anyhow` |
+| 05 | Traits and generics | trait bounds, `impl Trait`, `dyn Trait`, derive |
+| 06 | Collections and iterators | `Vec`, `HashMap`, iterator adapters, closures |
+| 07 | Lifetimes | annotations, elision, structs holding references |
+| 08 | Modules, crates and workspaces | visibility, features, workspaces, publishing |
+| 09 | Testing and documentation | unit/integration/doc tests, `cargo nextest`, rustdoc |
+| 10 | Smart pointers | `Box`, `Rc`, `RefCell`, `Arc`, interior mutability |
+| 11 | Concurrency | threads, channels, `Mutex`, `Send`/`Sync`, rayon |
+| 12 | Debugging | `rust-gdb`, `rust-lldb`, `RUST_BACKTRACE`, `dbg!`, debugging tests |
+| 13 | Async with tokio | futures, the runtime, tasks, `select!`, tokio-console |
+| 14 | TCP with the standard library | `TcpListener`, `TcpStream`, framing |
+| 15 | tokio server | an async multi-client server |
+| 16 | HTTP with axum | routing, extractors, JSON with serde, middleware |
+| 17 | Serialization with serde | JSON, TOML, derive, custom formats |
+| 18 | Cryptography with RustCrypto | `sha2`, `hmac`, `aes-gcm`, `argon2`, `ed25519-dalek` |
+| 19 | TLS with rustls | `tokio-rustls`, certificates, client verification |
+| 20 | CLIs with clap | arguments, subcommands, exit codes |
+| 21 | unsafe and FFI | raw pointers, calling C, `bindgen`, `cbindgen` |
+| 22 | Capstone | an async TLS chat server with tokio and rustls |
