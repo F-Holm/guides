@@ -1,6 +1,6 @@
 # Rust
 
-> **Status: planned.** This README lists the dependencies and the planned exercises. The exercises will follow the same layout as the [C guide](../c/README.md), with a Cargo project in each `solution/`.
+> **Status: in progress.** Exercises with a link are complete; the others are coming.
 
 A guide to Rust (edition 2024): the language, Cargo and the crates ecosystem, testing, debugging, async networking with tokio and axum, cryptography with RustCrypto, and TLS with rustls.
 
@@ -70,7 +70,7 @@ rustc --version && cargo --version && cargo clippy --version
 rust-gdb --version && rust-lldb --version
 ```
 
-## Planned exercises
+## Exercises
 
 | # | Exercise | Topics |
 |---|----------|--------|

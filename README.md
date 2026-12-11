@@ -10,7 +10,7 @@ The guides cover more than the language syntax. They also cover everything you n
 |-------|--------|------------|
 | [C](c/README.md) | Complete | gcc & clang, make & CMake, gdb & lldb, POSIX sockets, OpenSSL |
 | [C++](cpp/README.md) | Complete | make & CMake, vcpkg/Conan, GoogleTest, Asio, OpenSSL |
-| [Rust](rust/README.md) | Planned | cargo, tokio, axum, RustCrypto, rustls |
+| [Rust](rust/README.md) | In progress | cargo, tokio, axum, RustCrypto, rustls |
 | [Java](java/README.md) | Planned | Maven & Gradle, JUnit, Spring Boot, JCA, TLS |
 | [Python](python/README.md) | Planned | venv & uv, pytest, asyncio, FastAPI, cryptography |
 | [SQL](sql/README.md) | Planned | PostgreSQL, query plans, transactions, pgcrypto |
