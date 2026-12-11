@@ -143,6 +143,24 @@ Writing to a connection the peer has closed raises `SIGPIPE`, whose default acti
 - **Port 0** asks the kernel for any free port. `getsockname` tells you which one it picked. Tests use it, so that they never collide with another program.
 - `SOCK_CLOEXEC` closes the descriptor in child processes after `exec`, so that a child does not keep a connection open by accident.
 
+## Small messages: `TCP_NODELAY`
+
+By default, TCP uses Nagle's algorithm: while a small segment is unacknowledged, it holds back the next small write, to combine them. The receiver, meanwhile, delays its acknowledgements (up to about 40 ms on Linux), hoping to send them with a reply. A server that answers two pipelined commands with two small writes hits both: the second reply waits for an acknowledgement that the client is delaying.
+
+```cpp
+const int one = 1;
+setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);   // send small writes at once
+```
+
+Exercise 18's load generator measured this server on a 12-thread laptop. It sends a `SET` and a `GET` in one write, then waits for both replies:
+
+| Server | 50 connections × 200 rounds (20 000 requests) |
+|--------|-----------------------------------------------|
+| without `TCP_NODELAY` on accepted sockets | 8.80 s, about 2 300 requests/s |
+| with `TCP_NODELAY` | 0.30–0.34 s, about 60 000 requests/s |
+
+`TcpStream::connect` and `TcpListener::accept` both set it. The alternative is to combine the replies into one write yourself.
+
 ## Timeouts
 
 A blocking `recv` waits forever for a silent client. `SO_RCVTIMEO` sets a limit; when it expires, `recv` fails with `EAGAIN`, so `read_line` throws `std::errc::resource_unavailable_try_again`:

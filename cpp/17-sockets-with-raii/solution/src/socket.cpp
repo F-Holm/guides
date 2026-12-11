@@ -52,6 +52,14 @@ std::string format_address(const sockaddr_storage &ss) {
     return "[" + std::string(host) + "]:" + std::to_string(port);
 }
 
+// Disables Nagle's algorithm, which holds back a small write until the previous
+// one is acknowledged. With small request/response lines, and a peer that
+// delays its acknowledgements, that costs about 40 ms per exchange on Linux.
+void set_no_delay(int fd) {
+    const int one = 1;
+    ::setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
+}
+
 template <typename GetName>
 sockaddr_storage name_of(const Socket &s, GetName get, const char *what) {
     sockaddr_storage ss{};
@@ -90,8 +98,7 @@ TcpStream TcpStream::connect(const std::string &host, std::uint16_t port) {
             continue;
         }
         if (::connect(s.fd(), ai->ai_addr, ai->ai_addrlen) == 0) {
-            const int one = 1;
-            ::setsockopt(s.fd(), IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);  // small request/response lines
+            set_no_delay(s.fd());
             return TcpStream(std::move(s));
         }
         last_errno = errno;  // `s` closes itself; try the next address
@@ -193,6 +200,7 @@ TcpStream TcpListener::accept() {
     while (true) {
         const int fd = ::accept4(sock_.fd(), nullptr, nullptr, SOCK_CLOEXEC);
         if (fd >= 0) {
+            set_no_delay(fd);
             return TcpStream(Socket(fd));
         }
         if (errno != EINTR && errno != ECONNABORTED) {
