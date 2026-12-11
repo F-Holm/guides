@@ -15,6 +15,20 @@ A guide to Python 3.12+: the language, virtual environments and packaging (venv,
 | `cryptography`, FastAPI, `httpx` | libraries for the crypto and web exercises (installed per project) |
 | `openssl` CLI, `curl`, `netcat` | testing crypto output and servers |
 
+### Dev container (recommended)
+
+This unit's [dev container](.devcontainer/devcontainer.json) has every tool above preinstalled, so your machine only needs Docker and VS Code (see [Dev containers](../README.md#dev-containers) in the root README):
+
+1. Open `python/python.code-workspace` in VS Code (**File → Open Workspace from File**).
+2. Run **Dev Containers: Reopen in Container** from the command palette. The first build takes a few minutes; later starts are quick.
+
+Notes:
+
+- The image is the official Python 3.12 dev container (Debian), plus uv, ruff and mypy. Each exercise still gets its own virtual environment (`uv sync` or `python -m venv .venv`): select it with **Python: Select Interpreter**.
+- The workspace enables pytest in the Testing view, and has debugpy launch configurations for the current file, for attaching to a process, and for remote debugging on port 5678.
+
+To install the tools on your own machine instead, follow the steps below.
+
 ### Install
 
 **Debian / Ubuntu / WSL2**

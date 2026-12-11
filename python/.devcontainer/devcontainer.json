@@ -1,0 +1,27 @@
+// Dev container for the Python guide. See "Dev containers" in the root README.
+{
+  "name": "Guides: Python",
+  "build": { "dockerfile": "Dockerfile" },
+
+  // Mount the whole repository (so git works inside), and open this unit.
+  "workspaceMount": "source=${localWorkspaceFolder}/..,target=/workspaces/guides,type=bind",
+  "workspaceFolder": "/workspaces/guides/python",
+  "remoteUser": "vscode",
+
+  // ptrace, so debugpy can attach to a running process by its PID.
+  "capAdd": ["SYS_PTRACE"],
+
+  "postCreateCommand": "sudo git config --system --add safe.directory /workspaces/guides",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.debugpy",
+        "charliermarsh.ruff",
+        "ms-python.mypy-type-checker",
+        "tamasfe.even-better-toml"
+      ]
+    }
+  }
+}
