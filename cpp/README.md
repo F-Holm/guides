@@ -111,7 +111,7 @@ All solutions use C++23 (`-std=c++23`) and are tested with GCC 15 and Clang 21.
 | 07 | [Templates](07-templates/theory.md) | function and class templates, concepts, `requires`, variadic templates and folds, `if constexpr`, CTAD, `constexpr` |
 | 08 | [STL containers and algorithms](08-stl-containers-and-algorithms/theory.md) | `vector`, `map`, `unordered_map`, `set`, heaps, iterators and invalidation, `<algorithm>`, ranges, projections |
 | 09 | [Smart pointers](09-smart-pointers/theory.md) | `unique_ptr`, `shared_ptr`, `weak_ptr`, ownership trees, reference cycles, `enable_shared_from_this`, custom deleters |
-| 10 | Error handling | exceptions, exception safety, `std::optional`, `std::expected` |
+| 10 | [Error handling](10-error-handling/theory.md) | exceptions, exception safety guarantees, `std::optional`, `std::expected` and monadic chaining, `std::error_code` |
 | 11 | Lambdas and ranges | captures, `std::function`, `std::ranges`, views |
 | 12 | Concurrency | `std::thread`, `jthread`, mutexes, atomics, futures |
 | 13 | Filesystem and I/O | `std::filesystem`, streams, `std::format` |
