@@ -142,7 +142,7 @@ std::println("{}", std::map<int, char>{{1, 'x'}});     // {1: 'x'}
 
 - GDB and LLDB ship **pretty-printers** for libstdc++ (and LLDB formatters for libc++): `print by_status` shows `std::map with 6 elements = {[200] = 6, ...}`, not the tree nodes. `print v[3]` calls `operator[]`. In gdb, `print *v._M_impl._M_start@v.size()` reads the raw array; `p/r v` disables the pretty-printer.
 - Debug mode: `-D_GLIBCXX_DEBUG` (libstdc++) or `-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG` (libc++) checks out-of-range indexes, invalidated iterators, unsorted input to `binary_search`, and more, at run time. `_GLIBCXX_DEBUG` changes the ABI: rebuild everything with it.
-- `-D_GLIBCXX_ASSERTIONS` is a cheap subset (bounds checks on `operator[]`, `front()` on an empty container, and so on) suitable even for release builds. Ubuntu and Fedora enable it for their packages.
+- `-D_GLIBCXX_ASSERTIONS` is a cheap subset (bounds checks on `operator[]`, `front()` on an empty container, and so on) suitable even for release builds (Fedora builds its packages with it). Since GCC 15, libstdc++ enables it by default when not optimizing (`-O0`).
 - ASan catches dangling iterators that point to freed memory (`heap-use-after-free` after a reallocation).
 
 ## Common pitfalls
