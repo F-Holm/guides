@@ -45,7 +45,7 @@ The C++ specifics:
 
 | Mode | Enable with | Checks | Cost |
 |------|-------------|--------|------|
-| libstdc++ assertions | `-D_GLIBCXX_ASSERTIONS` | `operator[]`, `front()`/`back()` on empty containers, `std::optional::operator*` on an empty optional, some preconditions | small: usable in production; Fedora and Ubuntu build their packages with it |
+| libstdc++ assertions | `-D_GLIBCXX_ASSERTIONS` | `operator[]`, `front()`/`back()` on empty containers, `std::optional::operator*` on an empty optional, some preconditions | small: usable in production; Fedora builds its packages with it |
 | libstdc++ debug mode | `-D_GLIBCXX_DEBUG` | the above, plus invalidated iterators, comparing iterators of different containers, unsorted input to `binary_search`, invalid comparators | large; it changes the ABI, so everything must be built with it |
 | libc++ hardening | `-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST` (or `_EXTENSIVE`, `_DEBUG`) | similar levels | from none to large |
 
