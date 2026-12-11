@@ -106,7 +106,7 @@ All solutions use C++23 (`-std=c++23`) and are tested with GCC 15 and Clang 21.
 | 02 | [Make](02-make/theory.md) | C++ conventions, source trees, static libraries, link order, generated headers, `make -j` |
 | 03 | [CMake](03-cmake/theory.md) | usage requirements, INTERFACE and ALIAS targets, visibility, install/export, `find_package`, presets |
 | 04 | [Package managers](04-package-managers/theory.md) | FetchContent, vcpkg manifests, Conan 2, vendoring, pinning and hashes |
-| 05 | Classes and RAII | constructors/destructors, the rule of zero/three/five |
+| 05 | [Classes and RAII](05-classes-and-raii/theory.md) | invariants, constructors and destructors, RAII, rule of zero/five, move-only handles, copy-and-swap |
 | 06 | Move semantics | value categories, move constructors, `std::move`, copy elision |
 | 07 | Templates | function and class templates, concepts, `constexpr` |
 | 08 | STL containers and algorithms | `vector`, `map`, `unordered_map`, iterators, `<algorithm>` |
