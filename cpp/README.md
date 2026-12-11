@@ -1,8 +1,8 @@
 # C++
 
-> **Status: planned.** This README lists the dependencies and the planned exercises. The exercises will follow the same layout as the [C guide](../c/README.md).
+> **Status: in progress.** Exercises with a link are complete; the others are coming.
 
-A guide to modern C++ (C++20/23): the language, two toolchains (GCC and LLVM), two build systems (make and CMake), package managers (vcpkg and Conan), testing with GoogleTest, debugging, networking with Asio, and cryptography and TLS with OpenSSL.
+A guide to modern C++ (C++23): the language, two toolchains (GCC and LLVM), two build systems (make and CMake), package managers (vcpkg and Conan), testing with GoogleTest, debugging, networking with Asio, and cryptography and TLS with OpenSSL.
 
 ## Dependencies
 
@@ -75,11 +75,34 @@ gdb --version && lldb --version && conan --version
 pkg-config --modversion openssl     # should print 3.x
 ```
 
-## Planned exercises
+## How solutions are built
+
+Every `solution/` folder can be built in two ways:
+
+```sh
+# make: the output goes to build/<mode>/
+make                 # release build (-O2)
+make debug           # -O0 -g3, for gdb/lldb
+make asan            # AddressSanitizer + UndefinedBehaviorSanitizer
+make CXX=clang++     # use the LLVM toolchain instead of GCC
+make test            # build and run the tests
+make clean
+
+# CMake: out-of-source build in build-cmake/ (kept apart from make's build/)
+cmake -S . -B build-cmake -G Ninja -DCMAKE_BUILD_TYPE=Debug   # or Release (the default)
+cmake --build build-cmake
+ctest --test-dir build-cmake
+CXX=clang++ cmake -S . -B build-clang -G Ninja                # LLVM toolchain
+cmake -S . -B build-asan -G Ninja -DSANITIZE=ON               # sanitizers
+```
+
+All solutions use C++23 (`-std=c++23`) and are tested with GCC 15 and Clang 21.
+
+## Exercises
 
 | # | Exercise | Topics |
 |---|----------|--------|
-| 01 | Toolchain and compilation | `g++` vs `clang++`, standards (`-std=c++20`), warnings, name mangling |
+| 01 | [Toolchain and compilation](01-toolchain-and-compilation/theory.md) | `g++` vs `clang++`, standards (`-std=c++23`), warnings, name mangling, `extern "C"` |
 | 02 | Make | make for C++, multiple targets, auto-dependencies |
 | 03 | CMake | targets, `target_compile_features`, presets, Ninja |
 | 04 | Package managers | `FetchContent`, vcpkg manifests, Conan 2 |
