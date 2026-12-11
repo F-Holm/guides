@@ -13,6 +13,21 @@ A guide to SQL with PostgreSQL (and SQLite for quick experiments): schema design
 | SQLite 3 | a zero-setup database for the first exercises |
 | Docker (optional) | running PostgreSQL without installing it |
 
+### Dev container (recommended)
+
+This unit's [dev container](.devcontainer/devcontainer.json) has every tool above preinstalled, so your machine only needs Docker and VS Code (see [Dev containers](../README.md#dev-containers) in the root README):
+
+1. Open `sql/sql.code-workspace` in VS Code (**File → Open Workspace from File**).
+2. Run **Dev Containers: Reopen in Container** from the command palette. The first build takes a few minutes; later starts are quick.
+
+Notes:
+
+- PostgreSQL 17 runs in a second container, `db`. In the terminal, `psql` connects to it with no arguments (`PGHOST`, `PGUSER`, `PGPASSWORD` and `PGDATABASE` are set: user `postgres`, password `dev`, database `guides`). From your own machine, use `localhost:5432`.
+- `pgcrypto` and `pg_stat_statements` are available (`CREATE EXTENSION ...`); the latter is already preloaded.
+- The data lives in a Docker volume, so it survives rebuilds. To start from scratch, stop the dev container and delete the volume whose name ends in `_pgdata` (`docker volume ls`).
+
+To install the tools on your own machine instead, follow the steps below.
+
 ### Install
 
 **Debian / Ubuntu / WSL2**

@@ -1,0 +1,20 @@
+// Dev container for the SQL guide. See "Dev containers" in the root README.
+{
+  "name": "Guides: SQL",
+  "dockerComposeFile": "compose.yaml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/guides/sql",
+  "remoteUser": "dev",
+  "shutdownAction": "stopCompose",
+
+  // Reach the server from tools on your machine too (localhost:5432).
+  "forwardPorts": ["db:5432"],
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-ossdata.vscode-pgsql"
+      ]
+    }
+  }
+}

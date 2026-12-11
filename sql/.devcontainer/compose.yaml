@@ -1,0 +1,30 @@
+# The workspace container (where VS Code and your terminal run) and the PostgreSQL server.
+# The password is for this local, unexposed development database only.
+services:
+  workspace:
+    build: .
+    command: sleep infinity
+    volumes:
+      - ../..:/workspaces/guides:cached   # the whole repository
+    environment:
+      # psql, pg_dump, ... connect to the db service with no arguments.
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD: dev
+      PGDATABASE: guides
+    depends_on:
+      - db
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: guides
+    # pg_stat_statements only works when preloaded (exercise 16).
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
