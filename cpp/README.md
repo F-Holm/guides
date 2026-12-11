@@ -115,7 +115,7 @@ All solutions use C++23 (`-std=c++23`) and are tested with GCC 15 and Clang 21.
 | 11 | [Lambdas and ranges](11-lambdas-and-ranges/theory.md) | captures, `mutable`, generic and recursive lambdas (deducing this), `std::function`, views, projections, C++23 range adaptors |
 | 12 | [Concurrency](12-concurrency/theory.md) | `std::jthread`, stop tokens, mutexes, condition variables, atomics, futures, a blocking queue and a thread pool, ThreadSanitizer |
 | 13 | [Filesystem and I/O](13-filesystem-and-io/theory.md) | paths, directory walks, metadata, `error_code` vs exceptions, text and binary streams, `std::format` |
-| 14 | Testing with GoogleTest | tests, fixtures, parameterized tests, CTest integration |
+| 14 | [Testing with GoogleTest](14-testing-with-googletest/theory.md) | GoogleTest: assertions, fixtures, parameterized and death tests; gMock; FetchContent; `gtest_discover_tests`; coverage |
 | 15 | Debugging with gdb and lldb | STL pretty-printers, `catch throw`, templates, core dumps |
 | 16 | Sanitizers and static analysis | ASan, UBSan, TSan, clang-tidy |
 | 17 | Sockets with RAII | wrapping POSIX sockets in RAII types |
