@@ -15,6 +15,21 @@ A guide to containers with Docker: images and containers, writing efficient Dock
 | Trivy or Docker Scout | scanning images for vulnerabilities |
 | `curl` | testing containerized services |
 
+### Dev container (recommended)
+
+This unit's [dev container](.devcontainer/devcontainer.json) has every tool above preinstalled, so your machine only needs Docker and VS Code (see [Dev containers](../README.md#dev-containers) in the root README):
+
+1. Open `docker/docker.code-workspace` in VS Code (**File → Open Workspace from File**).
+2. Run **Dev Containers: Reopen in Container** from the command palette. The first build takes a few minutes; later starts are quick.
+
+Notes:
+
+- The container runs its own Docker daemon (Docker in Docker), so the images, containers and volumes you create in the exercises stay inside it and never mix with your machine's. Rebuilding the dev container gives you a clean Docker.
+- Docker in Docker needs a privileged container. That is fine for learning, but do not copy this setup to production.
+- hadolint and Trivy run as containers inside it, as shown below.
+
+To install the tools on your own machine instead, follow the steps below.
+
 ### Install
 
 **Debian / Ubuntu**

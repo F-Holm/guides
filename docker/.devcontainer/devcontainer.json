@@ -1,0 +1,27 @@
+// Dev container for the Docker guide. See "Dev containers" in the root README.
+{
+  "name": "Guides: Docker",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  // Mount the whole repository (so git works inside), and open this unit.
+  "workspaceMount": "source=${localWorkspaceFolder}/..,target=/workspaces/guides,type=bind",
+  "workspaceFolder": "/workspaces/guides/docker",
+  "remoteUser": "vscode",
+
+  // Docker in Docker: a separate Docker daemon inside the container, so the exercises'
+  // images, containers and volumes never mix with your machine's.
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+
+  "postCreateCommand": "sudo git config --system --add safe.directory /workspaces/guides",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-containers",
+        "docker.docker"
+      ]
+    }
+  }
+}
