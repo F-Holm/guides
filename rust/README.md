@@ -79,7 +79,7 @@ rust-gdb --version && rust-lldb --version
 | 03 | [Structs, enums and pattern matching](03-structs-enums-and-pattern-matching/theory.md) | structs, enums with data, recursive enums and `Box`, `Option` and niches, methods, exhaustive `match`, guards, `@`, slice patterns, let-else, let chains, derives |
 | 04 | [Error handling](04-error-handling/theory.md) | panics vs `Result`, `?` and `From`, combinators, error enums by hand and with `thiserror`, `source()` chains, `anyhow` context, `downcast_ref`, stopping at a panic in gdb |
 | 05 | [Traits and generics](05-traits-and-generics/theory.md) | traits with defaults, associated types and constants, the orphan rule and newtypes, bounds and `where`, monomorphization, `impl Trait`, `dyn Trait` and vtables, dyn compatibility, operator overloading |
-| 06 | Collections and iterators | `Vec`, `HashMap`, iterator adapters, closures |
+| 06 | [Collections and iterators](06-collections-and-iterators/theory.md) | `Vec` growth, `HashMap` and the entry API, random iteration order, `BTreeMap`, `BinaryHeap` top-k, `VecDeque` windows, lazy adapters, `collect` into `Result`, closures and `Fn*`, a custom iterator |
 | 07 | Lifetimes | annotations, elision, structs holding references |
 | 08 | Modules, crates and workspaces | visibility, features, workspaces, publishing |
 | 09 | Testing and documentation | unit/integration/doc tests, `cargo nextest`, rustdoc |
