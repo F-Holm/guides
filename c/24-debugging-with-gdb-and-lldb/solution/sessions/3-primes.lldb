@@ -1,0 +1,9 @@
+# lldb -s sessions/3-primes.lldb -- ../starter/build/debug/primes
+breakpoint set --file primes.c --line 12 --condition "n == 9"
+run
+frame variable d
+expression n % d
+next
+next
+expression 3 * 3 < n
+finish

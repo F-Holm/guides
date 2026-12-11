@@ -1,0 +1,8 @@
+# lldb -s sessions/2-scores.lldb -- ../starter/build/debug/scores
+breakpoint set --name parse
+run
+watchpoint set variable s->count
+watchpoint modify --condition "s->count > 5"
+continue
+frame variable *s
+expression &s->scores[5] == &s->count

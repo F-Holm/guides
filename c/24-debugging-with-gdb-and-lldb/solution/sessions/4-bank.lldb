@@ -1,0 +1,11 @@
+# ../starter/build/debug/bank &     (prints its PID and hangs)
+# lldb -s sessions/4-bank.lldb -p <PID>
+thread list
+bt all
+thread select 2
+frame select 4
+frame variable t->from t->to t->from->lock.__data.__owner t->to->lock.__data.__owner
+thread select 3
+frame select 4
+frame variable t->from t->to t->from->lock.__data.__owner t->to->lock.__data.__owner
+process detach

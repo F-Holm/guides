@@ -1,0 +1,5 @@
+# lldb -s sessions/1-inventory.lldb -- ../starter/build/debug/inventory banana kiwi
+run
+bt 3
+frame select 1
+frame variable

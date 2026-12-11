@@ -1,0 +1,5 @@
+# lldb -s sessions/7-optimized.lldb -- ../starter/build/release/primes
+breakpoint set --name is_prime
+run
+frame variable
+bt 2

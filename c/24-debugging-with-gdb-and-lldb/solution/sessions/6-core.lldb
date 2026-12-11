@@ -1,0 +1,4 @@
+# lldb -s sessions/6-core.lldb -c core ../starter/build/debug/inventory
+bt 3
+frame select 1
+frame variable it

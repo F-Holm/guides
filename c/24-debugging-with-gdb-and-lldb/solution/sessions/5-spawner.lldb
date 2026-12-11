@@ -1,0 +1,6 @@
+# lldb -s sessions/5-spawner.lldb -- ../starter/build/debug/spawner
+settings set target.process.follow-fork-mode child
+run
+bt 3
+frame select 1
+frame variable name
