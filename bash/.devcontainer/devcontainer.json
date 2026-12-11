@@ -1,0 +1,21 @@
+// Dev container for the Bash guide. See "Dev containers" in the root README.
+{
+  "name": "Guides: Bash",
+  "build": { "dockerfile": "Dockerfile" },
+
+  // Mount the whole repository (so git works inside), and open this unit.
+  "workspaceMount": "source=${localWorkspaceFolder}/..,target=/workspaces/guides,type=bind",
+  "workspaceFolder": "/workspaces/guides/bash",
+  "remoteUser": "dev",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "timonwong.shellcheck",
+        "mkhl.shfmt",
+        "jetmartin.bats",
+        "rogalmic.bash-debug"
+      ]
+    }
+  }
+}

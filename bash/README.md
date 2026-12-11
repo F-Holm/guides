@@ -16,6 +16,20 @@ A guide to Bash 5 scripting: the shell's syntax and expansions, writing robust s
 | `curl`, `netcat` | networking |
 | `openssl`, `gnupg`, `openssh-client` | cryptography from the command line |
 
+### Dev container (recommended)
+
+This unit's [dev container](.devcontainer/devcontainer.json) has every tool above preinstalled, so your machine only needs Docker and VS Code (see [Dev containers](../README.md#dev-containers) in the root README):
+
+1. Open `bash/bash.code-workspace` in VS Code (**File → Open Workspace from File**).
+2. Run **Dev Containers: Reopen in Container** from the command palette. The first build takes a few minutes; later starts are quick.
+
+Notes:
+
+- The image is Ubuntu 26.04 with bash 5.3, the GNU tools and their man pages, so the same commands work on every host, including macOS, which ships Bash 3.2 and BSD tools. Ubuntu 26.04 replaced GNU coreutils with their Rust rewrite (uutils) by default; the image swaps the GNU versions back (`ls --version` says `GNU coreutils`).
+- bashdb is no longer packaged by Ubuntu. The workspace's **Bash Debug** extension bundles it, and its launch configuration debugs the open script with breakpoints.
+
+To install the tools on your own machine instead, follow the steps below.
+
 ### Install
 
 **Debian / Ubuntu / WSL2**

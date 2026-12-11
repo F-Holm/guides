@@ -1,0 +1,36 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "[shellscript]": {
+      "editor.defaultFormatter": "mkhl.shfmt"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-vscode-remote.remote-containers",
+      "timonwong.shellcheck",
+      "mkhl.shfmt",
+      "jetmartin.bats",
+      "rogalmic.bash-debug"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "bashdb: debug the current script",
+        "type": "bashdb",
+        "request": "launch",
+        "program": "${file}",
+        "cwd": "${fileDirname}",
+        "args": []
+      }
+    ]
+  }
+}
