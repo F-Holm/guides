@@ -86,7 +86,7 @@ rust-gdb --version && rust-lldb --version
 | 10 | [Smart pointers](10-smart-pointers/theory.md) | `Box` for recursive types and `dyn`, `Rc`, `Weak` parents, `Cell` and `RefCell` borrow panics, cycles and leaks, `Arc` and `Send` |
 | 11 | [Concurrency](11-concurrency/theory.md) | `spawn` and `scope`, `move`, `Send`/`Sync`, channels and a thread pool, `Mutex` poisoning, atomics, contention measured, rayon, deadlocks in gdb |
 | 12 | [Debugging](12-debugging/theory.md) | panics and `RUST_BACKTRACE`, `dbg!`, rust-gdb and rust-lldb on panics, overflow, `RefCell`, deadlocks and tests, core dumps with `panic = "abort"` |
-| 13 | Async with tokio | futures, the runtime, tasks, `select!`, tokio-console |
+| 13 | [Async with tokio](13-async-with-tokio/theory.md) | futures and the runtime, tasks and `JoinSet`, `select!` and cancellation, timeouts, `Semaphore`, channels, async traits, paused-time tests, `tracing`, tokio-console |
 | 14 | TCP with the standard library | `TcpListener`, `TcpStream`, framing |
 | 15 | tokio server | an async multi-client server |
 | 16 | HTTP with axum | routing, extractors, JSON with serde, middleware |

@@ -1,0 +1,20 @@
+[package]
+name = "pingmon"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[features]
+# Instrument the runtime for tokio-console. Needs `--cfg tokio_unstable`,
+# which .cargo/config.toml sets.
+console = ["dep:console-subscriber"]
+
+[dependencies]
+console-subscriber = { version = "0.5", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util", "process"] }

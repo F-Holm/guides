@@ -1,0 +1,4 @@
+# tokio-console reads data that tokio only records with this cfg. It enables
+# no unstable behaviour by itself; only the APIs that need it.
+[build]
+rustflags = ["--cfg", "tokio_unstable"]
