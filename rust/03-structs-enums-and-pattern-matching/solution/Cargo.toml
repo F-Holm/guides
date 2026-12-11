@@ -1,0 +1,6 @@
+[package]
+name = "calc"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"           # let chains (`if let ... && ...`)
+publish = false

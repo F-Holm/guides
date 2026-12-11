@@ -76,7 +76,7 @@ rust-gdb --version && rust-lldb --version
 |---|----------|--------|
 | 01 | [Cargo basics](01-cargo-basics/theory.md) | `rustup` toolchains, `cargo new/check/build/run/test`, package layout, `Cargo.toml`, editions, profiles and overflow, `Cargo.lock`, build scripts |
 | 02 | [Ownership and borrowing](02-ownership-and-borrowing/theory.md) | moves, `Copy` and `clone`, drops, `&` and `&mut` and their rule, slices and UTF-8, borrowing results from inputs, `compile_fail` tests of borrow errors |
-| 03 | Structs, enums and pattern matching | `Option`, `match`, `if let`, methods |
+| 03 | [Structs, enums and pattern matching](03-structs-enums-and-pattern-matching/theory.md) | structs, enums with data, recursive enums and `Box`, `Option` and niches, methods, exhaustive `match`, guards, `@`, slice patterns, let-else, let chains, derives |
 | 04 | Error handling | `Result`, `?`, custom errors, `thiserror` and `anyhow` |
 | 05 | Traits and generics | trait bounds, `impl Trait`, `dyn Trait`, derive |
 | 06 | Collections and iterators | `Vec`, `HashMap`, iterator adapters, closures |
