@@ -1,0 +1,24 @@
+# Pester and analyzer output
+TestResults/
+testResults.xml
+coverage.xml
+
+# Module build output
+out/
+output/
+
+# Keys, certificates and encrypted files
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer
+*.enc
+
+# Logs and transcripts
+*.log
+
+# Editors
+.vscode/
+.idea/
+*.swp
