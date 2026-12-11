@@ -118,7 +118,7 @@ All solutions use C++23 (`-std=c++23`) and are tested with GCC 15 and Clang 21.
 | 14 | [Testing with GoogleTest](14-testing-with-googletest/theory.md) | GoogleTest: assertions, fixtures, parameterized and death tests; gMock; FetchContent; `gtest_discover_tests`; coverage |
 | 15 | [Debugging with gdb and lldb](15-debugging-with-gdb-and-lldb/theory.md) | gdb with g++ and lldb with clang++: exceptions, pretty-printers, templates and overloads, vtables and slicing, attaching, core dumps |
 | 16 | [Sanitizers and static analysis](16-sanitizers-and-static-analysis/theory.md) | ASan, UBSan, TSan, libstdc++ assertions and debug mode, valgrind, warnings, clang analyzer, clang-tidy, cppcheck |
-| 17 | Sockets with RAII | wrapping POSIX sockets in RAII types |
+| 17 | [Sockets with RAII](17-sockets-with-raii/theory.md) | an owning descriptor type, `std::system_error`, partial writes and `SIGPIPE`, a thread-per-client server, clean shutdown with `sigwait` |
 | 18 | Asynchronous server with Asio | `io_context`, async operations, coroutines |
 | 19 | HTTP server | parsing HTTP/1.1, serving files with Asio |
 | 20 | OpenSSL wrappers | RAII wrappers for EVP: hashing, HMAC, AES-GCM, Ed25519 |
