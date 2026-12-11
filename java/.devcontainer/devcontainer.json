@@ -1,0 +1,29 @@
+// Dev container for the Java guide. See "Dev containers" in the root README.
+{
+  "name": "Guides: Java",
+  "dockerComposeFile": "compose.yaml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/guides/java",
+  "remoteUser": "vscode",
+  "shutdownAction": "stopCompose",
+
+  // Keep the image's JDK 21; add Maven and Gradle (through SDKMAN).
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installMaven": true,
+      "installGradle": true
+    }
+  },
+
+  "postCreateCommand": "sudo git config --system --add safe.directory /workspaces/guides",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack"
+      ]
+    }
+  }
+}

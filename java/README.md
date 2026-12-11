@@ -18,6 +18,22 @@ A guide to Java 21 (LTS): the language, the JDK tools, Maven and Gradle, testing
 
 Libraries (JUnit 5, Mockito, Spring Boot, ...) are downloaded by Maven or Gradle.
 
+### Dev container (recommended)
+
+This unit's [dev container](.devcontainer/devcontainer.json) has every tool above preinstalled, so your machine only needs Docker and VS Code (see [Dev containers](../README.md#dev-containers) in the root README):
+
+1. Open `java/java.code-workspace` in VS Code (**File → Open Workspace from File**).
+2. Run **Dev Containers: Reopen in Container** from the command palette. The first build takes a few minutes; later starts are quick.
+
+Notes:
+
+- The image is the official Java 21 dev container (Microsoft Build of OpenJDK, Debian), plus Maven and Gradle.
+- PostgreSQL 17 runs in a second container, `db` (user `postgres`, password `dev`, database `guides`). `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` are set, so Spring Boot applications connect to it with no configuration. The data lives in a Docker volume that survives rebuilds.
+- Docker is not available inside this container. For the Testcontainers exercise, add the `docker-outside-of-docker` feature, or run those tests on your machine.
+- The workspace has launch configurations for the current file and for attaching to a JVM started with `-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005` (exercise 12).
+
+To install the tools on your own machine instead, follow the steps below.
+
 ### Install
 
 **Debian / Ubuntu / WSL2**

@@ -1,0 +1,29 @@
+# The workspace container (where VS Code and your terminal run) and the PostgreSQL
+# server for the Spring Data exercises. The password is for this local, unexposed
+# development database only.
+services:
+  workspace:
+    image: mcr.microsoft.com/devcontainers/java:21
+    command: sleep infinity
+    volumes:
+      - ../..:/workspaces/guides:cached   # the whole repository
+    environment:
+      # Spring Boot reads these automatically (relaxed binding), so applications
+      # with a JDBC driver connect to the db service with no configuration.
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/guides
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: dev
+    depends_on:
+      - db
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: guides
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

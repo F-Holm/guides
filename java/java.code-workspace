@@ -1,0 +1,42 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "search.exclude": {
+      "**/target": true,
+      "**/build": true,
+      "**/.gradle": true
+    },
+    "java.configuration.updateBuildConfiguration": "automatic"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-vscode-remote.remote-containers",
+      "vscjava.vscode-java-pack",
+      "vmware.vscode-boot-dev-pack"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Java: run the current file",
+        "type": "java",
+        "request": "launch",
+        "mainClass": "${file}"
+      },
+      {
+        "name": "Java: attach to JDWP on localhost:5005",
+        "type": "java",
+        "request": "attach",
+        "hostName": "localhost",
+        "port": 5005
+      }
+    ]
+  }
+}
