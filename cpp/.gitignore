@@ -1,0 +1,37 @@
+# Build directories (make uses build/<mode>/, CMake uses build/ or build-*/)
+build/
+build-*/
+cmake-build-*/
+out/
+CMakeUserPresets.json
+
+# Object files, dependency files and libraries
+*.o
+*.d
+*.a
+*.so
+*.so.*
+*.dylib
+
+# Package managers
+vcpkg_installed/
+conan.lock
+conanbuildinfo.*
+third_party/
+
+# Debugging and profiling artifacts
+core
+core.*
+vgcore.*
+*.dSYM/
+compile_commands.json
+
+# Generated keys and certificates
+*.pem
+*.key
+*.crt
+
+# Editors
+.vscode/
+.idea/
+*.swp

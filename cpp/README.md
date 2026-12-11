@@ -1,0 +1,88 @@
+# C++
+
+> **Status: planned.** This README lists the dependencies and the planned exercises. The exercises will follow the same layout as the [C guide](../c/README.md).
+
+A guide to modern C++ (C++20/23): the language, two toolchains (GCC and LLVM), two build systems (make and CMake), package managers (vcpkg and Conan), testing with GoogleTest, debugging, networking with Asio, and cryptography and TLS with OpenSSL.
+
+## Dependencies
+
+| Tool | Used for |
+|------|----------|
+| `g++`, `clang++` | GCC and LLVM compilers |
+| `make`, `cmake` ≥ 3.24, `ninja` | build systems |
+| `gdb`, `lldb` | debuggers (with STL pretty-printers) |
+| `clang-tidy`, `clang-format`, `valgrind` | static analysis, formatting, memory checking |
+| vcpkg, Conan 2 | package managers |
+| GoogleTest | unit testing |
+| Asio (standalone) | asynchronous networking |
+| OpenSSL 3 dev headers, `pkg-config` | hashing, encryption, TLS |
+| `netcat`, `curl` | testing servers |
+
+### Install
+
+**Debian / Ubuntu / WSL2**
+
+```sh
+sudo apt update
+sudo apt install build-essential clang lldb gdb cmake ninja-build clang-tidy clang-format \
+                 valgrind pkg-config libssl-dev libgtest-dev libasio-dev pipx \
+                 netcat-openbsd curl zip unzip tar
+```
+
+**Fedora**
+
+```sh
+sudo dnf install gcc-c++ make clang lldb gdb cmake ninja-build clang-tools-extra valgrind \
+                 pkgconf-pkg-config openssl-devel gtest-devel asio-devel pipx nmap-ncat curl
+```
+
+**macOS** (Homebrew)
+
+```sh
+xcode-select --install
+brew install cmake ninja llvm pkg-config openssl@3 googletest asio pipx
+export PKG_CONFIG_PATH="$(brew --prefix openssl@3)/lib/pkgconfig"
+```
+
+**Package managers** (all platforms)
+
+```sh
+pipx install conan && conan profile detect           # Conan 2
+git clone https://github.com/microsoft/vcpkg ~/vcpkg && ~/vcpkg/bootstrap-vcpkg.sh
+export VCPKG_ROOT=~/vcpkg                             # add to your shell profile
+```
+
+### Check your setup
+
+```sh
+g++ --version && clang++ --version && cmake --version && ninja --version
+gdb --version && lldb --version && conan --version
+pkg-config --modversion openssl     # should print 3.x
+```
+
+## Planned exercises
+
+| # | Exercise | Topics |
+|---|----------|--------|
+| 01 | Toolchain and compilation | `g++` vs `clang++`, standards (`-std=c++20`), warnings, name mangling |
+| 02 | Make | make for C++, multiple targets, auto-dependencies |
+| 03 | CMake | targets, `target_compile_features`, presets, Ninja |
+| 04 | Package managers | `FetchContent`, vcpkg manifests, Conan 2 |
+| 05 | Classes and RAII | constructors/destructors, the rule of zero/three/five |
+| 06 | Move semantics | value categories, move constructors, `std::move`, copy elision |
+| 07 | Templates | function and class templates, concepts, `constexpr` |
+| 08 | STL containers and algorithms | `vector`, `map`, `unordered_map`, iterators, `<algorithm>` |
+| 09 | Smart pointers | `unique_ptr`, `shared_ptr`, `weak_ptr`, ownership design |
+| 10 | Error handling | exceptions, exception safety, `std::optional`, `std::expected` |
+| 11 | Lambdas and ranges | captures, `std::function`, `std::ranges`, views |
+| 12 | Concurrency | `std::thread`, `jthread`, mutexes, atomics, futures |
+| 13 | Filesystem and I/O | `std::filesystem`, streams, `std::format` |
+| 14 | Testing with GoogleTest | tests, fixtures, parameterized tests, CTest integration |
+| 15 | Debugging with gdb and lldb | STL pretty-printers, `catch throw`, templates, core dumps |
+| 16 | Sanitizers and static analysis | ASan, UBSan, TSan, clang-tidy |
+| 17 | Sockets with RAII | wrapping POSIX sockets in RAII types |
+| 18 | Asynchronous server with Asio | `io_context`, async operations, coroutines |
+| 19 | HTTP server | parsing HTTP/1.1, serving files with Asio |
+| 20 | OpenSSL wrappers | RAII wrappers for EVP: hashing, HMAC, AES-GCM, Ed25519 |
+| 21 | TLS with Asio | `asio::ssl::context`, certificate verification |
+| 22 | Capstone | an asynchronous TLS chat server with Asio |
