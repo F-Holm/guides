@@ -1,0 +1,29 @@
+# Maven and Gradle build output
+target/
+build/
+.gradle/
+*.class
+
+# Logs and profiling artifacts
+*.log
+*.jfr
+hs_err_pid*.log
+replay_pid*.log
+
+# Keystores, keys and certificates
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+
+# Local configuration
+.env
+application-local.*
+
+# Editors
+.vscode/
+.idea/
+*.iml
+*.swp
