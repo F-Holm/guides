@@ -1,0 +1,4 @@
+name=demo server
+port=8080
+greeting=Hello, # not a comment
+path=C:\temp\"x"
