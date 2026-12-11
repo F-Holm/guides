@@ -1,0 +1,15 @@
+7 sales, 2 malformed lines
+by region:
+  east          69.97
+  north        143.99
+  south         87.98
+by month:
+  2026-01      173.98
+  2026-02      127.96
+daily:
+  2026-01-30       64.98
+  2026-01-31      109.00      +44.02
+  2026-02-01      107.97       -1.03
+  2026-02-02       19.99      -87.98
+top products: ["1. gadget", "2. gizmo", "3. widget"]
+running total: 301.94
