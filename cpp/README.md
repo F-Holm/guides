@@ -123,4 +123,4 @@ All solutions use C++23 (`-std=c++23`) and are tested with GCC 15 and Clang 21.
 | 19 | [HTTP server](19-http-server/theory.md) | parsing HTTP/1.1 with `std::expected`, keep-alive and pipelining, safe path resolution, ETags, streaming, lingering close |
 | 20 | [OpenSSL wrappers](20-openssl-wrappers/theory.md) | `unique_ptr` handles with `template <auto>` deleters, the error queue as exceptions, `span` and fixed-size key types, a wiping allocator, hashing, HMAC, PBKDF2, AES-GCM, Ed25519 |
 | 21 | [TLS with Asio](21-tls-with-asio/theory.md) | `ssl::context` and `ssl::stream`, chain, date and host name verification, SNI, mutual TLS, a test PKI, testing against `s_client`/`s_server` |
-| 22 | Capstone | an asynchronous TLS chat server with Asio |
+| 22 | [Capstone](22-capstone-tls-chat/theory.md) | a multi-room chat over TLS 1.3 with client certificates as identity, an I/O-free hub behind one mutex, reader and writer coroutines per session, backpressure for slow readers, testing with FIFOs and `kill -STOP` |
