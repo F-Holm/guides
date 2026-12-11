@@ -1,7 +1,5 @@
 # C++
 
-> **Status: in progress.** Exercises with a link are complete; the others are coming.
-
 A guide to modern C++ (C++23): the language, two toolchains (GCC and LLVM), two build systems (make and CMake), package managers (vcpkg and Conan), testing with GoogleTest, debugging, networking with Asio, and cryptography and TLS with OpenSSL.
 
 ## Dependencies
