@@ -103,7 +103,7 @@ All solutions use C++23 (`-std=c++23`) and are tested with GCC 15 and Clang 21.
 | # | Exercise | Topics |
 |---|----------|--------|
 | 01 | [Toolchain and compilation](01-toolchain-and-compilation/theory.md) | `g++` vs `clang++`, standards (`-std=c++23`), warnings, name mangling, `extern "C"` |
-| 02 | Make | make for C++, multiple targets, auto-dependencies |
+| 02 | [Make](02-make/theory.md) | C++ conventions, source trees, static libraries, link order, generated headers, `make -j` |
 | 03 | CMake | targets, `target_compile_features`, presets, Ninja |
 | 04 | Package managers | `FetchContent`, vcpkg manifests, Conan 2 |
 | 05 | Classes and RAII | constructors/destructors, the rule of zero/three/five |
