@@ -78,7 +78,7 @@ rust-gdb --version && rust-lldb --version
 | 02 | [Ownership and borrowing](02-ownership-and-borrowing/theory.md) | moves, `Copy` and `clone`, drops, `&` and `&mut` and their rule, slices and UTF-8, borrowing results from inputs, `compile_fail` tests of borrow errors |
 | 03 | [Structs, enums and pattern matching](03-structs-enums-and-pattern-matching/theory.md) | structs, enums with data, recursive enums and `Box`, `Option` and niches, methods, exhaustive `match`, guards, `@`, slice patterns, let-else, let chains, derives |
 | 04 | [Error handling](04-error-handling/theory.md) | panics vs `Result`, `?` and `From`, combinators, error enums by hand and with `thiserror`, `source()` chains, `anyhow` context, `downcast_ref`, stopping at a panic in gdb |
-| 05 | Traits and generics | trait bounds, `impl Trait`, `dyn Trait`, derive |
+| 05 | [Traits and generics](05-traits-and-generics/theory.md) | traits with defaults, associated types and constants, the orphan rule and newtypes, bounds and `where`, monomorphization, `impl Trait`, `dyn Trait` and vtables, dyn compatibility, operator overloading |
 | 06 | Collections and iterators | `Vec`, `HashMap`, iterator adapters, closures |
 | 07 | Lifetimes | annotations, elision, structs holding references |
 | 08 | Modules, crates and workspaces | visibility, features, workspaces, publishing |
