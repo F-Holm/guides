@@ -1,0 +1,26 @@
+# The workspace: one Cargo.lock and one target/ for every member crate.
+[workspace]
+members = ["crates/*"]
+resolver = "3"                       # the default for edition 2024, written out
+
+# Inherited by members that say `version.workspace = true`, etc.
+[workspace.package]
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://example.com/kv"
+
+# One version of each dependency for the whole workspace.
+[workspace.dependencies]
+kv-core = { path = "crates/kv-core", version = "0.3.0" }
+serde = "1"
+serde_json = "1"
+
+# Lints for every member that says `[lints] workspace = true`.
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"

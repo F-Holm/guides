@@ -1,0 +1,27 @@
+[package]
+name = "kv-core"
+description = "A small ordered key-value store, with a text file format"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["key-value", "store"]
+categories = ["database-implementations"]
+
+[features]
+default = []
+# Optional JSON import and export. `dep:` keeps the dependency names from
+# becoming features of their own.
+json = ["dep:serde", "dep:serde_json"]
+
+[dependencies]
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+
+[lints]
+workspace = true
+
+[[example]]
+name = "json_roundtrip"
+required-features = ["json"]

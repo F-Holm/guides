@@ -81,7 +81,7 @@ rust-gdb --version && rust-lldb --version
 | 05 | [Traits and generics](05-traits-and-generics/theory.md) | traits with defaults, associated types and constants, the orphan rule and newtypes, bounds and `where`, monomorphization, `impl Trait`, `dyn Trait` and vtables, dyn compatibility, operator overloading |
 | 06 | [Collections and iterators](06-collections-and-iterators/theory.md) | `Vec` growth, `HashMap` and the entry API, random iteration order, `BTreeMap`, `BinaryHeap` top-k, `VecDeque` windows, lazy adapters, `collect` into `Result`, closures and `Fn*`, a custom iterator |
 | 07 | [Lifetimes](07-lifetimes/theory.md) | annotations and what they mean, elision rules, structs and enums that borrow, borrowing from the source vs from `self`, `use<'a>`, errors with lifetimes, `'static` and `T: 'a`, `Cow` |
-| 08 | Modules, crates and workspaces | visibility, features, workspaces, publishing |
+| 08 | [Modules, crates and workspaces](08-modules-crates-and-workspaces/theory.md) | module files, `pub(crate)`/`pub(super)`, re-exports and preludes, `#[non_exhaustive]`, optional dependencies and `dep:` features, feature unification, workspace inheritance and lints, `cargo package`, semver |
 | 09 | Testing and documentation | unit/integration/doc tests, `cargo nextest`, rustdoc |
 | 10 | Smart pointers | `Box`, `Rc`, `RefCell`, `Arc`, interior mutability |
 | 11 | Concurrency | threads, channels, `Mutex`, `Send`/`Sync`, rayon |

@@ -1,0 +1,23 @@
+[package]
+name = "kv-cli"
+description = "Command line client for kv-core files"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "kv"
+path = "src/main.rs"
+
+[features]
+default = ["json"]
+json = ["kv-core/json"]       # forwards to the library's feature
+
+[dependencies]
+kv-core.workspace = true
+
+[lints]
+workspace = true
