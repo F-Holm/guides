@@ -1,0 +1,4 @@
+# lldb -s sessions/6-core.lldb -c core ../starter/build/clang-debug/orders
+bt
+frame select 12
+frame variable text

@@ -1,0 +1,7 @@
+# ../starter/build/clang-debug/ledger & lldb -s sessions/4-ledger.lldb -p $!
+thread list
+bt
+frame select 9
+frame variable who amount
+frame variable this->mutex_._M_mutex.__data.__owner
+detach

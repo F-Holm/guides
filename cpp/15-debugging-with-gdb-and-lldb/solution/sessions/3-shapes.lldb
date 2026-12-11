@@ -1,0 +1,8 @@
+# lldb -s sessions/3-shapes.lldb -- ../starter/build/clang-debug/shapes
+breakpoint set --file shapes.cpp --line 42
+run
+frame variable --dynamic-type run-target s
+image lookup --address "*(void **)&s"
+expression s.name()
+expression sizeof(Shape)
+expression sizeof(Circle)

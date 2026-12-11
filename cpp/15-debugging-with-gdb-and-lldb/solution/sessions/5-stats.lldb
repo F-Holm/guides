@@ -1,0 +1,8 @@
+# lldb -s sessions/5-stats.lldb -- ../starter/build/clang-debug/stats
+image lookup -r -n mean
+breakpoint set --name "mean<int>"
+run
+thread until 14
+frame variable sum
+expression sum / 4.0
+finish

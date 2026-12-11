@@ -1,0 +1,10 @@
+# lldb -s sessions/2-sessions.lldb -- ../starter/build/clang-debug/sessions
+breakpoint set --file sessions.cpp --line 16
+run
+frame variable sessions
+# lldb has no pretty-printer for the iterator: read libstdc++'s pointer inside it.
+frame variable *it._M_current
+next
+frame variable *it._M_current
+next
+frame variable *it._M_current

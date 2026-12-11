@@ -1,0 +1,8 @@
+# lldb -s sessions/1-orders.lldb -- ../starter/build/clang-debug/orders
+breakpoint set -E c++
+run
+bt
+frame select 4
+frame variable text
+up
+frame variable item quantity
