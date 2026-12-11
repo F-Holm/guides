@@ -1,0 +1,17 @@
+# Output of the exercises' scripts
+out/
+tmp/
+*.log
+
+# Generated keys, certificates and encrypted files
+*.pem
+*.key
+*.crt
+*.enc
+*.gpg
+id_ed25519*
+
+# Editors
+.vscode/
+.idea/
+*.swp
