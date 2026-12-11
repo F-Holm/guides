@@ -1,0 +1,32 @@
+# Bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Tool caches and reports
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated keys and certificates
+*.pem
+*.key
+*.crt
+
+# Local configuration
+.env
+
+# Editors
+.vscode/
+.idea/
+*.swp

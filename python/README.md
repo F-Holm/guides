@@ -1,0 +1,78 @@
+# Python
+
+> **Status: planned.** This README lists the dependencies and the planned exercises. The exercises will follow the same layout as the [C guide](../c/README.md), with a `pyproject.toml` project in each `solution/`.
+
+A guide to Python 3.12+: the language, virtual environments and packaging (venv, pip, uv, `pyproject.toml`), typing, testing with pytest, debugging, concurrency and asyncio, networking, web APIs with FastAPI, and cryptography and TLS.
+
+## Dependencies
+
+| Tool | Used for |
+|------|----------|
+| Python ≥ 3.12, `venv`, `pip` | the interpreter and environments |
+| `uv` | fast project and dependency management |
+| `pytest`, `ruff`, `mypy` | testing, linting/formatting, type checking |
+| `pdb`, `debugpy` | debugging (built in; remote debugging) |
+| `cryptography`, FastAPI, `httpx` | libraries for the crypto and web exercises (installed per project) |
+| `openssl` CLI, `curl`, `netcat` | testing crypto output and servers |
+
+### Install
+
+**Debian / Ubuntu / WSL2**
+
+```sh
+sudo apt update
+sudo apt install python3 python3-venv python3-pip python3-dev openssl curl netcat-openbsd
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+**Fedora**
+
+```sh
+sudo dnf install python3 python3-pip python3-devel openssl curl nmap-ncat
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+**macOS** (Homebrew)
+
+```sh
+brew install python@3.12 uv openssl@3
+```
+
+**Tools** (all platforms; isolated from your projects)
+
+```sh
+uv tool install ruff && uv tool install mypy
+uv python install 3.12           # optional: a uv-managed interpreter
+```
+
+### Check your setup
+
+```sh
+python3 --version && uv --version && ruff --version && mypy --version
+```
+
+## Planned exercises
+
+| # | Exercise | Topics |
+|---|----------|--------|
+| 01 | The interpreter and virtual environments | the REPL, `venv`, `pip`, `sys.path` |
+| 02 | Packaging | `pyproject.toml`, `uv`, lock files, entry points, building wheels |
+| 03 | Syntax and data types | numbers, strings, lists, dicts, sets, comprehensions |
+| 04 | Functions and closures | arguments, `*args`/`**kwargs`, closures, decorators |
+| 05 | Classes and dataclasses | OOP, dunder methods, `dataclasses`, `enum` |
+| 06 | Exceptions and context managers | `try`/`except`, exception groups, `with`, `contextlib` |
+| 07 | Iterators and generators | the iterator protocol, `yield`, `itertools` |
+| 08 | Type hints | annotations, generics, `Protocol`, mypy |
+| 09 | Modules and packages | imports, `__init__.py`, namespace packages |
+| 10 | Files and paths | `pathlib`, text vs binary, `json`, `csv` |
+| 11 | Testing with pytest | fixtures, parametrize, mocking, coverage |
+| 12 | Debugging | `pdb`/`breakpoint()`, post-mortem, debugpy, `faulthandler`, tracebacks |
+| 13 | Concurrency | the GIL, `threading`, `multiprocessing`, `concurrent.futures` |
+| 14 | asyncio | coroutines, tasks, `TaskGroup`, timeouts |
+| 15 | Sockets | `socket`, a TCP client and server, framing |
+| 16 | asyncio server | `asyncio.start_server`, a multi-client chat |
+| 17 | HTTP with FastAPI | routes, Pydantic models, dependency injection, testing |
+| 18 | Hashing and secrets | `hashlib`, `hmac`, `secrets`, password hashing |
+| 19 | The `cryptography` library | AES-GCM, Ed25519, X25519, key serialization |
+| 20 | TLS with `ssl` | `SSLContext`, certificate verification, a TLS server |
+| 21 | Capstone | an asyncio TLS chat server |
