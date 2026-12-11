@@ -1,0 +1,25 @@
+// Dev container for the C guide. See "Dev containers" in the root README.
+{
+  "name": "Guides: C",
+  "build": { "dockerfile": "Dockerfile" },
+
+  // Mount the whole repository (so git works inside), and open this unit.
+  "workspaceMount": "source=${localWorkspaceFolder}/..,target=/workspaces/guides,type=bind",
+  "workspaceFolder": "/workspaces/guides/c",
+  "remoteUser": "dev",
+
+  // ptrace for gdb/lldb (including attaching to a running process), no seccomp
+  // filter so the sanitizers can disable ASLR, and unlimited core dumps (exercise 24).
+  "runArgs": ["--cap-add=SYS_PTRACE", "--security-opt", "seccomp=unconfined", "--ulimit", "core=-1"],
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "vadimcn.vscode-lldb",
+        "timonwong.shellcheck"
+      ]
+    }
+  }
+}

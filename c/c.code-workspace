@@ -1,0 +1,111 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "search.exclude": {
+      "**/build": true,
+      "**/build-*": true
+    },
+    "C_Cpp.default.cStandard": "c17",
+    "C_Cpp.default.includePath": [
+      "${workspaceFolder}/**"
+    ],
+    "cmake.configureOnOpen": false,
+    "cmake.ignoreCMakeListsMissing": true
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-vscode-remote.remote-containers",
+      "ms-vscode.cpptools",
+      "ms-vscode.cmake-tools",
+      "vadimcn.vscode-lldb",
+      "timonwong.shellcheck"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "make debug (exercise of the current file)",
+        "type": "shell",
+        "command": "d=\"${fileDirname}\"; while [ ! -f \"$d/Makefile\" ] && [ \"$d\" != / ]; do d=$(dirname \"$d\"); done; make -C \"$d\" debug",
+        "group": "build",
+        "problemMatcher": {
+          "base": "$gcc",
+          "fileLocation": [
+            "autoDetect",
+            "${fileDirname}/.."
+          ]
+        }
+      },
+      {
+        "label": "make test (exercise of the current file)",
+        "type": "shell",
+        "command": "d=\"${fileDirname}\"; while [ ! -f \"$d/Makefile\" ] && [ \"$d\" != / ]; do d=$(dirname \"$d\"); done; make -C \"$d\" test",
+        "group": "test",
+        "problemMatcher": {
+          "base": "$gcc",
+          "fileLocation": [
+            "autoDetect",
+            "${fileDirname}/.."
+          ]
+        }
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "gdb: launch a program",
+        "type": "cppdbg",
+        "request": "launch",
+        "MIMode": "gdb",
+        "program": "${workspaceFolder}/${input:program}",
+        "args": [],
+        "cwd": "${workspaceFolder}",
+        "setupCommands": [
+          {
+            "text": "-enable-pretty-printing",
+            "ignoreFailures": true
+          }
+        ]
+      },
+      {
+        "name": "gdb: attach to a process",
+        "type": "cppdbg",
+        "request": "attach",
+        "MIMode": "gdb",
+        "program": "${workspaceFolder}/${input:program}",
+        "processId": "${command:pickProcess}"
+      },
+      {
+        "name": "lldb: launch a program",
+        "type": "lldb",
+        "request": "launch",
+        "program": "${workspaceFolder}/${input:program}",
+        "args": [],
+        "cwd": "${workspaceFolder}"
+      },
+      {
+        "name": "lldb: attach to a process",
+        "type": "lldb",
+        "request": "attach",
+        "pid": "${command:pickMyProcess}"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "program",
+        "type": "promptString",
+        "description": "Program to debug, relative to c/ (build it with make debug first)",
+        "default": "24-debugging-with-gdb-and-lldb/starter/build/debug/inventory"
+      }
+    ]
+  }
+}

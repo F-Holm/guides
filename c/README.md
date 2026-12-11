@@ -18,6 +18,21 @@ A complete guide to C (C17) on POSIX systems: the language, two toolchains (GCC 
 | OpenSSL 3 dev headers | hashing, encryption, signatures, TLS | 13, 21–23, 27 |
 | `netcat`, `curl` | testing servers | 17–20, 23, 27 |
 
+### Dev container (recommended)
+
+This unit's [dev container](.devcontainer/devcontainer.json) has every tool above preinstalled, so your machine only needs Docker and VS Code (see [Dev containers](../README.md#dev-containers) in the root README):
+
+1. Open `c/c.code-workspace` in VS Code (**File → Open Workspace from File**).
+2. Run **Dev Containers: Reopen in Container** from the command palette. The first build takes a few minutes; later starts are quick.
+
+Notes:
+
+- The image is Ubuntu 26.04, the release the solutions were verified on (GCC 15, Clang/LLDB 21, CMake 4, OpenSSL 3.5), with the man pages restored (`man 3 SSL_read`).
+- The container may use ptrace and disable ASLR, so gdb, lldb (including attaching to a process) and every sanitizer work. Core dumps are written where the Docker host's `core_pattern` says. If none appears in exercise 24, check `cat /proc/sys/kernel/core_pattern`.
+- The workspace adds tasks (**make debug** and **make test** for the exercise of the open file) and launch configurations for gdb and lldb (CodeLLDB).
+
+To install the tools on your own machine instead, follow the steps below.
+
 ### Install
 
 **Debian / Ubuntu / WSL2**
