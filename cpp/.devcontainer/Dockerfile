@@ -16,7 +16,7 @@ RUN apt-get update \
         valgrind cppcheck lcov \
         libssl-dev libssl-doc openssl \
         manpages-dev manpages-posix-dev man-db less \
-        netcat-openbsd curl ca-certificates \
+        netcat-openbsd curl ca-certificates iproute2 lsof procps \
         git sudo bash-completion file xxd python3 \
  && rm -rf /var/lib/apt/lists/*
 
