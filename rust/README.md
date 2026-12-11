@@ -84,7 +84,7 @@ rust-gdb --version && rust-lldb --version
 | 08 | [Modules, crates and workspaces](08-modules-crates-and-workspaces/theory.md) | module files, `pub(crate)`/`pub(super)`, re-exports and preludes, `#[non_exhaustive]`, optional dependencies and `dep:` features, feature unification, workspace inheritance and lints, `cargo package`, semver |
 | 09 | [Testing and documentation](09-testing-and-documentation/theory.md) | unit, integration and doc tests, `should_panic`, `ignore`, `Result` tests, `tests/common`, `cargo nextest`, property tests and shrinking with `proptest`, rustdoc examples, hidden lines, intra-doc links |
 | 10 | [Smart pointers](10-smart-pointers/theory.md) | `Box` for recursive types and `dyn`, `Rc`, `Weak` parents, `Cell` and `RefCell` borrow panics, cycles and leaks, `Arc` and `Send` |
-| 11 | Concurrency | threads, channels, `Mutex`, `Send`/`Sync`, rayon |
+| 11 | [Concurrency](11-concurrency/theory.md) | `spawn` and `scope`, `move`, `Send`/`Sync`, channels and a thread pool, `Mutex` poisoning, atomics, contention measured, rayon, deadlocks in gdb |
 | 12 | Debugging | `rust-gdb`, `rust-lldb`, `RUST_BACKTRACE`, `dbg!`, debugging tests |
 | 13 | Async with tokio | futures, the runtime, tasks, `select!`, tokio-console |
 | 14 | TCP with the standard library | `TcpListener`, `TcpStream`, framing |
