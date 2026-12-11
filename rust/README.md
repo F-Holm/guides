@@ -18,6 +18,20 @@ A guide to Rust (edition 2024): the language, Cargo and the crates ecosystem, te
 
 Crates (tokio, axum, serde, clap, sha2, aes-gcm, ed25519-dalek, rustls, ...) are downloaded by Cargo; nothing to install by hand.
 
+### Dev container (recommended)
+
+This unit's [dev container](.devcontainer/devcontainer.json) has every tool above preinstalled, so your machine only needs Docker and VS Code (see [Dev containers](../README.md#dev-containers) in the root README):
+
+1. Open `rust/rust.code-workspace` in VS Code (**File → Open Workspace from File**).
+2. Run **Dev Containers: Reopen in Container** from the command palette. The first build takes a few minutes; later starts are quick.
+
+Notes:
+
+- The image is the official Rust dev container (Debian), plus gdb, lldb, `cargo-nextest`, `cargo-audit` and `tokio-console`. Those three are compiled during the first build, which therefore takes several minutes.
+- The workspace runs clippy on save, and has launch configurations for lldb (CodeLLDB, which builds the crate of the open file first) and gdb. rust-analyzer's **Debug** buttons above `main` and each test also work.
+
+To install the tools on your own machine instead, follow the steps below.
+
 ### Install
 
 **Debian / Ubuntu / WSL2**

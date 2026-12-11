@@ -1,0 +1,75 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "search.exclude": {
+      "**/target": true
+    },
+    "files.watcherExclude": {
+      "**/target/**": true
+    },
+    "rust-analyzer.check.command": "clippy"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-vscode-remote.remote-containers",
+      "rust-lang.rust-analyzer",
+      "vadimcn.vscode-lldb",
+      "ms-vscode.cpptools",
+      "tamasfe.even-better-toml"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "lldb: cargo build and debug the crate of the current file",
+        "type": "lldb",
+        "request": "launch",
+        "cargo": {
+          "args": [
+            "build",
+            "--manifest-path",
+            "${fileDirname}/../Cargo.toml"
+          ]
+        },
+        "args": [],
+        "cwd": "${fileDirname}/.."
+      },
+      {
+        "name": "gdb: launch a program",
+        "type": "cppdbg",
+        "request": "launch",
+        "MIMode": "gdb",
+        "program": "${workspaceFolder}/${input:program}",
+        "args": [],
+        "cwd": "${workspaceFolder}",
+        "setupCommands": [
+          {
+            "text": "-enable-pretty-printing",
+            "ignoreFailures": true
+          }
+        ]
+      },
+      {
+        "name": "lldb: attach to a process",
+        "type": "lldb",
+        "request": "attach",
+        "pid": "${command:pickMyProcess}"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "program",
+        "type": "promptString",
+        "description": "Program to debug, relative to rust/",
+        "default": "NN-topic/solution/target/debug/program"
+      }
+    ]
+  }
+}

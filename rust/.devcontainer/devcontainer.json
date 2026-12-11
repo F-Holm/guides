@@ -1,0 +1,27 @@
+// Dev container for the Rust guide. See "Dev containers" in the root README.
+{
+  "name": "Guides: Rust",
+  "build": { "dockerfile": "Dockerfile" },
+
+  // Mount the whole repository (so git works inside), and open this unit.
+  "workspaceMount": "source=${localWorkspaceFolder}/..,target=/workspaces/guides,type=bind",
+  "workspaceFolder": "/workspaces/guides/rust",
+  "remoteUser": "vscode",
+
+  // ptrace for rust-gdb/rust-lldb (the base image declares it too).
+  "capAdd": ["SYS_PTRACE"],
+  "securityOpt": ["seccomp=unconfined"],
+
+  "postCreateCommand": "sudo git config --system --add safe.directory /workspaces/guides",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "vadimcn.vscode-lldb",
+        "ms-vscode.cpptools",
+        "tamasfe.even-better-toml"
+      ]
+    }
+  }
+}
