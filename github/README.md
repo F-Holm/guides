@@ -13,6 +13,20 @@ A guide to working with GitHub from the terminal with `gh`: repositories, issues
 | `jq` | processing `gh api` output (`gh` also has `--jq`) |
 | a GitHub account | all exercises |
 
+### Dev container (recommended)
+
+This unit's [dev container](.devcontainer/devcontainer.json) has every tool above preinstalled, so your machine only needs Docker and VS Code (see [Dev containers](../README.md#dev-containers) in the root README):
+
+1. Open `github/github.code-workspace` in VS Code (**File → Open Workspace from File**).
+2. Run **Dev Containers: Reopen in Container** from the command palette. The first build takes a few minutes; later starts are quick.
+
+Notes:
+
+- The image is Ubuntu 24.04 with `gh`, git and jq. Log in once inside the container with `gh auth login`. The login is stored in the container, so a rebuild asks for it again.
+- The exercises create repositories, issues and pull requests on your GitHub account: use a throwaway test repository.
+
+To install the tools on your own machine instead, follow the steps below.
+
 ### Install
 
 **Debian / Ubuntu / WSL2** (GitHub's apt repository)

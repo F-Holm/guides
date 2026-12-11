@@ -1,0 +1,26 @@
+// Dev container for the GitHub CLI guide. See "Dev containers" in the root README.
+{
+  "name": "Guides: GitHub CLI",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  // Mount the whole repository (so git works inside), and open this unit.
+  "workspaceMount": "source=${localWorkspaceFolder}/..,target=/workspaces/guides,type=bind",
+  "workspaceFolder": "/workspaces/guides/github",
+  "remoteUser": "vscode",
+
+  // The GitHub CLI (gh); git and jq come with the base image.
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  "postCreateCommand": "sudo git config --system --add safe.directory /workspaces/guides",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.vscode-pull-request-github",
+        "github.vscode-github-actions"
+      ]
+    }
+  }
+}
