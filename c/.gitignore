@@ -1,0 +1,32 @@
+# Build directories (make uses build/<mode>/, CMake uses build/ or build-*/)
+build/
+build-*/
+cmake-build-*/
+
+# Object files, dependency files and libraries
+*.o
+*.d
+*.a
+*.so
+*.so.*
+*.dylib
+
+# Debugging and profiling artifacts
+core
+core.*
+vgcore.*
+*.dSYM/
+compile_commands.json
+
+# Generated keys, certificates and data from the crypto/TLS exercises
+*.pem
+*.key
+*.crt
+*.enc
+*.dec
+*.sig
+
+# Editors
+.vscode/
+.idea/
+*.swp
