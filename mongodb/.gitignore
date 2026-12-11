@@ -1,0 +1,20 @@
+# Local data directories and dumps
+data/
+db/
+dump/
+
+# Logs
+*.log
+
+# Keys and certificates (TLS, keyfiles, encryption keys)
+*.pem
+*.key
+keyfile
+
+# Local configuration and credentials
+.env
+
+# Editors
+.vscode/
+.idea/
+*.swp
