@@ -1,0 +1,35 @@
+cmake_minimum_required(VERSION 3.24)
+project(conc LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+option(SANITIZE "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+
+find_package(Threads REQUIRED)
+
+add_library(conc_core STATIC src/thread_pool.cpp src/primes.cpp)
+target_include_directories(conc_core PUBLIC include)
+target_link_libraries(conc_core PUBLIC Threads::Threads)
+add_executable(primes src/primes_main.cpp)
+target_link_libraries(primes PRIVATE conc_core)
+add_executable(race src/race.cpp)
+target_link_libraries(race PRIVATE conc_core)
+add_executable(test_conc tests/test_conc.cpp)
+target_link_libraries(test_conc PRIVATE conc_core)
+
+foreach(t conc_core primes race test_conc)
+  target_compile_options(${t} PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Wnon-virtual-dtor)
+  if(SANITIZE)
+    target_compile_options(${t} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(${t} PRIVATE -fsanitize=address,undefined)
+  endif()
+endforeach()
+
+enable_testing()
+add_test(NAME test_conc COMMAND test_conc)
