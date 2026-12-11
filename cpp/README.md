@@ -18,6 +18,21 @@ A guide to modern C++ (C++20/23): the language, two toolchains (GCC and LLVM), t
 | OpenSSL 3 dev headers, `pkg-config` | hashing, encryption, TLS |
 | `netcat`, `curl` | testing servers |
 
+### Dev container (recommended)
+
+This unit's [dev container](.devcontainer/devcontainer.json) has every tool above preinstalled, so your machine only needs Docker and VS Code (see [Dev containers](../README.md#dev-containers) in the root README):
+
+1. Open `cpp/cpp.code-workspace` in VS Code (**File → Open Workspace from File**).
+2. Run **Dev Containers: Reopen in Container** from the command palette. The first build takes a few minutes; later starts are quick.
+
+Notes:
+
+- The image uses the same Ubuntu 26.04 base as the [C guide](../c/README.md), plus Ninja, GoogleTest, Asio and Conan 2 (with a detected profile). vcpkg is not preinstalled: when you reach exercise 04, clone it inside the container as shown below.
+- The container may use ptrace and disable ASLR, so gdb, lldb (including attaching to a process) and every sanitizer work.
+- The workspace adds tasks (**make debug** and **make test** for the exercise of the open file) and launch configurations for gdb (with STL pretty-printers) and lldb (CodeLLDB).
+
+To install the tools on your own machine instead, follow the steps below.
+
 ### Install
 
 **Debian / Ubuntu / WSL2**
