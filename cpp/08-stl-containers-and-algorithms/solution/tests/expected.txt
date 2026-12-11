@@ -1,0 +1,22 @@
+requests 12  malformed 2  bytes 37506
+status:
+  200      6
+  304      2
+  401      1
+  403      1
+  404      1
+  500      1
+top paths:
+      4  /index.html
+      2  /api/items
+      2  /login
+top clients:
+      5  203.0.113.7
+      3  192.0.2.10
+      3  198.51.100.2
+latency ms: p50 11.0  p90 120.0  p99 900.0
+slowest:
+     900.0 ms  GET /api/items 500
+     120.0 ms  GET /api/items 200
+      55.5 ms  POST /login 200
+clients with 4xx: {"192.0.2.10", "198.51.100.2", "198.51.100.9"}

@@ -1,0 +1,15 @@
+# ip method path status bytes ms
+203.0.113.7 GET /index.html 200 5120 12.5
+203.0.113.7 GET /style.css 200 1024 3.0
+198.51.100.2 GET /index.html 200 5120 15.0
+198.51.100.2 POST /login 401 64 40.0
+198.51.100.2 POST /login 200 128 55.5
+192.0.2.10 GET /index.html 304 0 1.5
+192.0.2.10 GET /missing 404 210 2.0
+this line is malformed
+203.0.113.7 GET /api/items 200 20480 120.0
+203.0.113.7 GET /api/items 500 90 900.0
+192.0.2.10 GET /index.html 200 5120 11.0
+198.51.100.9 GET /admin 403 150 4.0
+198.51.100.9 GET /index.html 200 5120 not-a-number
+203.0.113.7 GET /style.css 304 0 1.0
