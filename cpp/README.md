@@ -120,7 +120,7 @@ All solutions use C++23 (`-std=c++23`) and are tested with GCC 15 and Clang 21.
 | 16 | [Sanitizers and static analysis](16-sanitizers-and-static-analysis/theory.md) | ASan, UBSan, TSan, libstdc++ assertions and debug mode, valgrind, warnings, clang analyzer, clang-tidy, cppcheck |
 | 17 | [Sockets with RAII](17-sockets-with-raii/theory.md) | an owning descriptor type, `std::system_error`, partial writes and `SIGPIPE`, a thread-per-client server, clean shutdown with `sigwait` |
 | 18 | [Asynchronous server with Asio](18-async-server-with-asio/theory.md) | `io_context`, coroutines, `cancel_after` timeouts, strands, `signal_set` shutdown, a load generator |
-| 19 | HTTP server | parsing HTTP/1.1, serving files with Asio |
+| 19 | [HTTP server](19-http-server/theory.md) | parsing HTTP/1.1 with `std::expected`, keep-alive and pipelining, safe path resolution, ETags, streaming, lingering close |
 | 20 | OpenSSL wrappers | RAII wrappers for EVP: hashing, HMAC, AES-GCM, Ed25519 |
 | 21 | TLS with Asio | `asio::ssl::context`, certificate verification |
 | 22 | Capstone | an asynchronous TLS chat server with Asio |
