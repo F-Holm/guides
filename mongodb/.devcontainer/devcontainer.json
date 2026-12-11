@@ -1,0 +1,22 @@
+// Dev container for the MongoDB guide. See "Dev containers" in the root README.
+{
+  "name": "Guides: MongoDB",
+  "dockerComposeFile": "compose.yaml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/guides/mongodb",
+  "remoteUser": "dev",
+  "shutdownAction": "stopCompose",
+
+  // Reach the server from tools on your machine too (Compass: mongodb://localhost:27017).
+  "forwardPorts": ["db:27017"],
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "mongodb.mongodb-vscode",
+        "ms-python.python",
+        "vscjava.vscode-java-pack"
+      ]
+    }
+  }
+}
