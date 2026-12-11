@@ -1,0 +1,15 @@
+[package]
+name = "semverlite"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Semantic version numbers and requirements, thoroughly tested"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "semcheck"
+path = "src/main.rs"
+
+[dev-dependencies]
+proptest = "1"
