@@ -209,7 +209,7 @@ Clang has its own instrumentation (`-fprofile-instr-generate -fcoverage-mapping`
 
 - `--gtest_break_on_failure` raises a breakpoint at the failing assertion. Run it under the debugger: `gdb --args ./build/debug/unit_tests --gtest_filter=Url.* --gtest_break_on_failure`, then `bt` when it stops.
 - `--gtest_catch_exceptions=0` lets an unexpected exception reach the debugger, instead of being reported as a failure.
-- To debug a death test's child, use `--gtest_death_test_style=threadsafe`, or make it an ordinary test temporarily. gdb follows the parent by default: `set follow-fork-mode child`.
+- To debug what happens inside a death test, make it an ordinary test temporarily. The default ("fast") style forks a child, and gdb follows the parent by default: `set follow-fork-mode child` switches to the child.
 - A flaky test: `--gtest_repeat=1000 --gtest_shuffle`, under ASan or TSan.
 
 ## Common pitfalls
