@@ -14,7 +14,7 @@ A guide to modern C++ (C++23): the language, two toolchains (GCC and LLVM), two 
 | `clang-tidy`, `clang-format`, `valgrind` | static analysis, formatting, memory checking |
 | vcpkg, Conan 2 | package managers |
 | GoogleTest | unit testing |
-| Asio (standalone) | asynchronous networking |
+| Asio (standalone) | asynchronous networking; exercises 18 and later download a pinned release (1.39), because distribution packages may predate the 1.31 features they use |
 | OpenSSL 3 dev headers, `pkg-config` | hashing, encryption, TLS |
 | `netcat`, `curl` | testing servers |
 
