@@ -1,0 +1,5 @@
+# geometryConfig.cmake: read by find_package(geometry CONFIG) in consumer projects.
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/geometryTargets.cmake")
+check_required_components(geometry)

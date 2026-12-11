@@ -1,0 +1,4 @@
+# one shape per line
+circle 1.5
+rect 4 2.5
+polygon 0 0 6 0 6 2 3 5 0 2

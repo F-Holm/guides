@@ -1,0 +1,43 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-cmake/${presetName}",
+      "installDir": "${sourceDir}/build-cmake/install-${presetName}"
+    },
+    { "name": "dev", "displayName": "Debug", "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } },
+    { "name": "release", "displayName": "Release", "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } },
+    { "name": "shared", "displayName": "Release, shared library", "inherits": "release",
+      "cacheVariables": { "BUILD_SHARED_LIBS": "ON" } },
+    { "name": "asan", "displayName": "Sanitizers", "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo", "SANITIZE": "ON" } },
+    { "name": "clang", "displayName": "Debug, Clang", "inherits": "dev",
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "clang++" } }
+  ],
+  "buildPresets": [
+    { "name": "dev", "configurePreset": "dev" },
+    { "name": "release", "configurePreset": "release" },
+    { "name": "shared", "configurePreset": "shared" },
+    { "name": "asan", "configurePreset": "asan" },
+    { "name": "clang", "configurePreset": "clang" }
+  ],
+  "testPresets": [
+    { "name": "dev", "configurePreset": "dev", "output": { "outputOnFailure": true } },
+    { "name": "fast", "configurePreset": "dev", "filter": { "include": { "label": "fast" } },
+      "output": { "outputOnFailure": true } },
+    { "name": "release", "configurePreset": "release", "output": { "outputOnFailure": true } },
+    { "name": "asan", "configurePreset": "asan", "filter": { "include": { "label": "fast" } },
+      "output": { "outputOnFailure": true } }
+  ],
+  "workflowPresets": [
+    { "name": "dev", "steps": [
+        { "type": "configure", "name": "dev" }, { "type": "build", "name": "dev" }, { "type": "test", "name": "dev" } ] },
+    { "name": "release", "steps": [
+        { "type": "configure", "name": "release" }, { "type": "build", "name": "release" }, { "type": "test", "name": "release" } ] }
+  ]
+}
