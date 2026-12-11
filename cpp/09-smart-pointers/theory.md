@@ -131,7 +131,7 @@ For resources with more than a pointer (a file descriptor `int`, a handle plus a
   ```
 
   If the report hangs before printing, the symbolizer is waiting for debuginfod servers: run with `DEBUGINFOD_URLS=` (empty).
-- gdb and lldb pretty-print smart pointers: `print p` shows `std::shared_ptr<std::string> (use count 2, weak count 1) = {get() = 0x...}`. `print *p` dereferences.
+- gdb and lldb pretty-print smart pointers. In gdb, `print a` shows `std::shared_ptr<std::__cxx11::basic_string<char, ...>> (use count 2, weak count 1) = {get() = 0x55555556f030}`; `print *a` dereferences.
 - To find out who keeps an object alive, set a breakpoint in its destructor, and see whether it is ever reached. Or set a watchpoint on the count in the control block: `watch -l p._M_refcount._M_pi->_M_use_count` (libstdc++).
 - A dangling `get()` result, or a use after `reset()`, shows up in ASan as `heap-use-after-free`.
 
