@@ -1,0 +1,18 @@
+# Local databases and dumps
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+
+# Logs
+*.log
+
+# Local configuration and credentials
+.env
+.pgpass
+
+# Editors
+.vscode/
+.idea/
+*.swp
