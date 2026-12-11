@@ -1,0 +1,34 @@
+[package]
+name = "convert"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"          # the oldest compiler that supports edition 2024
+description = "A unit converter: the guide's first Cargo project"
+license = "MIT"
+publish = false
+build = "build.rs"             # the default; written out to make it visible
+default-run = "convert"        # `cargo run` has two binaries to choose from
+
+# No [dependencies]: this project only uses the standard library.
+
+[profile.dev]
+# The defaults, written out: no optimization, full debug info, overflow checks.
+opt-level = 0
+debug = true
+overflow-checks = true
+
+[profile.release]
+# Smaller, faster binaries: link-time optimization, one codegen unit, no symbols.
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# A custom profile: release speed, but with debug info and overflow checks,
+# for profiling and for chasing a bug that only shows up when optimized.
+[profile.release-debug]
+inherits = "release"
+debug = true
+strip = false
+overflow-checks = true
+panic = "unwind"               # backtraces, and catch_unwind works

@@ -74,7 +74,7 @@ rust-gdb --version && rust-lldb --version
 
 | # | Exercise | Topics |
 |---|----------|--------|
-| 01 | Cargo basics | `cargo new/build/run`, profiles, `Cargo.toml`, `Cargo.lock` |
+| 01 | [Cargo basics](01-cargo-basics/theory.md) | `rustup` toolchains, `cargo new/check/build/run/test`, package layout, `Cargo.toml`, editions, profiles and overflow, `Cargo.lock`, build scripts |
 | 02 | Ownership and borrowing | moves, references, the borrow checker, slices |
 | 03 | Structs, enums and pattern matching | `Option`, `match`, `if let`, methods |
 | 04 | Error handling | `Result`, `?`, custom errors, `thiserror` and `anyhow` |
