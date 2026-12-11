@@ -1,0 +1,69 @@
+# Git
+
+> **Status: planned.** This README lists the dependencies and the planned exercises. The exercises will follow the same layout as the [C guide](../c/README.md). Each `solution/` will hold a script that rebuilds the expected repository state, plus notes.
+
+A guide to Git, from the first commit to its internals: the object model, branching, merging and rebasing, remotes, rewriting history, finding bugs with bisect, hooks, submodules, signed commits, and team workflows.
+
+## Dependencies
+
+| Tool | Used for |
+|------|----------|
+| `git` ≥ 2.40 | everything |
+| `gnupg` and/or `openssh` | signing commits and tags |
+| `git-lfs` (optional) | large files |
+| a text editor set as `core.editor` | commit messages, interactive rebase |
+
+### Install
+
+**Debian / Ubuntu / WSL2**
+
+```sh
+sudo apt update
+sudo apt install git gnupg openssh-client git-lfs
+```
+
+**Fedora**
+
+```sh
+sudo dnf install git gnupg2 openssh-clients git-lfs
+```
+
+**macOS** (Homebrew)
+
+```sh
+brew install git gnupg git-lfs
+```
+
+**First-time configuration**
+
+```sh
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main
+```
+
+### Check your setup
+
+```sh
+git --version
+git config --global --list
+```
+
+## Planned exercises
+
+| # | Exercise | Topics |
+|---|----------|--------|
+| 01 | First steps | `init`, `add`, `commit`, `status`, `diff`, `log`, the staging area |
+| 02 | The object model | blobs, trees, commits, refs, `cat-file`, `hash-object` |
+| 03 | Branching | branches as pointers, `switch`, `HEAD`, detached HEAD |
+| 04 | Merge vs rebase | fast-forward, three-way merges, conflicts, `rebase` |
+| 05 | Remotes | `clone`, `fetch`, `pull`, `push`, tracking branches |
+| 06 | Rewriting history | `commit --amend`, interactive rebase, `reset`, `revert` |
+| 07 | Stash and worktrees | `stash`, `worktree` |
+| 08 | Finding bugs and lost work | `bisect` (including `bisect run`), `blame`, `reflog` |
+| 09 | Hooks | client-side hooks, a pre-commit linter, commit-msg checks |
+| 10 | Configuration and aliases | config levels, aliases, `.gitattributes`, `.gitignore` |
+| 11 | Submodules and subtrees | adding, updating and removing them |
+| 12 | Signed commits | GPG and SSH signing, `verify-commit`, allowed signers |
+| 13 | Workflows | trunk-based development, feature branches, Conventional Commits |
+| 14 | Capstone | recover and clean up the history of a broken repository |
