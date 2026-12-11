@@ -18,6 +18,9 @@ vgcore.*
 *.dSYM/
 compile_commands.json
 
+# Dependencies downloaded by the build (exercise 13)
+third_party/
+
 # Generated keys, certificates and data from the crypto/TLS exercises
 *.pem
 *.key
