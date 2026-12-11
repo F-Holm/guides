@@ -1,0 +1,19 @@
+# Local environment files and secrets
+.env
+*.env
+!example.env
+secrets/
+
+# Keys and certificates
+*.pem
+*.key
+*.crt
+
+# Exported images and build output
+*.tar
+out/
+
+# Editors
+.vscode/
+.idea/
+*.swp
