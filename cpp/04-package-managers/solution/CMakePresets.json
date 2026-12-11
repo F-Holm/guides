@@ -1,0 +1,27 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "fetch",
+      "displayName": "FetchContent: download the pinned sources",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-cmake/fetch",
+      "cacheVariables": { "FETCHCONTENT_TRY_FIND_PACKAGE_MODE": "NEVER" }
+    },
+    {
+      "name": "vcpkg",
+      "displayName": "vcpkg manifest mode (needs VCPKG_ROOT)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-cmake/vcpkg",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+    }
+  ],
+  "buildPresets": [
+    { "name": "fetch", "configurePreset": "fetch" },
+    { "name": "vcpkg", "configurePreset": "vcpkg" }
+  ],
+  "testPresets": [
+    { "name": "fetch", "configurePreset": "fetch", "output": { "outputOnFailure": true } },
+    { "name": "vcpkg", "configurePreset": "vcpkg", "output": { "outputOnFailure": true } }
+  ]
+}

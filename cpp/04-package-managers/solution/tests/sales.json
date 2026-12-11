@@ -1,0 +1,6 @@
+[
+  {"region": "north", "units": 12, "price": 9.5,  "returned": false},
+  {"region": "south", "units": 7,  "price": 12.0, "returned": true},
+  {"region": "north", "units": 30, "price": 8.25},
+  {"region": "east",  "units": 1,  "price": 99.9, "discount": 0.1}
+]
