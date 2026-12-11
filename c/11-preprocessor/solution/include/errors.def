@@ -1,0 +1,6 @@
+/* X-macro list: X(NAME, message). No include guard: included several times. */
+X(NOT_FOUND, "resource not found")
+X(PERMISSION, "permission denied")
+X(INVALID_ARGUMENT, "invalid argument")
+X(OUT_OF_MEMORY, "out of memory")
+X(TIMEOUT, "operation timed out")
