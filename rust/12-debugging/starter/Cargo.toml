@@ -1,0 +1,13 @@
+[package]
+name = "bugs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+# Debug builds are the default. This profile is the same, but panics abort
+# the process instead of unwinding: with `ulimit -c unlimited`, a panic then
+# leaves a core file.
+[profile.crash]
+inherits = "dev"
+panic = "abort"

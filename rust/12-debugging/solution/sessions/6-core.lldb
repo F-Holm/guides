@@ -1,0 +1,5 @@
+# rust-lldb -c core -s sessions/6-core.lldb ../starter/target/crash/orders
+bt
+frame select 18
+frame variable --depth 0 line
+# (lldb's Rust formatters show a BTreeMap as raw nodes: gdb prints `totals` better)

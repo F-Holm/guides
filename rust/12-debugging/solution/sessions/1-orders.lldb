@@ -1,0 +1,7 @@
+# rust-lldb -s sessions/1-orders.lldb -- ../starter/target/debug/orders ../starter/data/orders.txt
+breakpoint set -n core::panicking::panic_fmt
+run
+bt
+frame select 5
+frame variable --depth 0 line
+# (lldb's Rust formatters show a BTreeMap as raw nodes: gdb prints `totals` better)

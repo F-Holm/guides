@@ -1,0 +1,11 @@
+# rust-lldb -s sessions/3-graph.lldb -- ../starter/target/debug/graph ../starter/data/plan.txt
+breakpoint set -n core::panicking::panic_fmt
+run
+bt
+# lldb counts frames differently from gdb: it lists inlined calls too.
+frame select 6
+frame variable --depth 3 *task
+frame select 14
+frame variable --depth 3 *task
+frame select 22
+frame variable --depth 3 *task

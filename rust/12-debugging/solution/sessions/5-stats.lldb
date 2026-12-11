@@ -1,0 +1,7 @@
+# rust-lldb -s sessions/5-stats.lldb -- ../starter/target/debug/deps/bugs-<hash> tests::averages_each_window --exact
+breakpoint set --file lib.rs --line 13 --condition 'i == 2'
+run
+frame variable i x sum out window
+next
+next
+frame variable out

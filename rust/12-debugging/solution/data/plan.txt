@@ -1,0 +1,6 @@
+# task cost: dependencies
+build 5:
+lint 1: test
+test 3: build lint
+package 2: build test
+deploy 1: package

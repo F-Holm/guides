@@ -1,0 +1,8 @@
+# weekly orders
+apple 3
+pear 1
+    # pears from the market
+apple 4
+
+pear 2
+kiwi x2

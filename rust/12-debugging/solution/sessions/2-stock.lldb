@@ -1,0 +1,6 @@
+# rust-lldb -s sessions/2-stock.lldb -- ../starter/target/debug/stock
+breakpoint set -n core::panicking::panic_const::panic_const_sub_overflow
+run
+bt
+up
+frame variable --depth 1 *item quantity

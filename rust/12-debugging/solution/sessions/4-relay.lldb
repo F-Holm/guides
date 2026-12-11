@@ -1,0 +1,5 @@
+# rust-lldb -s sessions/4-relay.lldb -- ../starter/target/debug/relay
+# It hangs: press Ctrl-C (run.sh sends SIGINT from outside), then:
+run
+thread list
+thread backtrace all --count 14

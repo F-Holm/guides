@@ -85,7 +85,7 @@ rust-gdb --version && rust-lldb --version
 | 09 | [Testing and documentation](09-testing-and-documentation/theory.md) | unit, integration and doc tests, `should_panic`, `ignore`, `Result` tests, `tests/common`, `cargo nextest`, property tests and shrinking with `proptest`, rustdoc examples, hidden lines, intra-doc links |
 | 10 | [Smart pointers](10-smart-pointers/theory.md) | `Box` for recursive types and `dyn`, `Rc`, `Weak` parents, `Cell` and `RefCell` borrow panics, cycles and leaks, `Arc` and `Send` |
 | 11 | [Concurrency](11-concurrency/theory.md) | `spawn` and `scope`, `move`, `Send`/`Sync`, channels and a thread pool, `Mutex` poisoning, atomics, contention measured, rayon, deadlocks in gdb |
-| 12 | Debugging | `rust-gdb`, `rust-lldb`, `RUST_BACKTRACE`, `dbg!`, debugging tests |
+| 12 | [Debugging](12-debugging/theory.md) | panics and `RUST_BACKTRACE`, `dbg!`, rust-gdb and rust-lldb on panics, overflow, `RefCell`, deadlocks and tests, core dumps with `panic = "abort"` |
 | 13 | Async with tokio | futures, the runtime, tasks, `select!`, tokio-console |
 | 14 | TCP with the standard library | `TcpListener`, `TcpStream`, framing |
 | 15 | tokio server | an async multi-client server |
