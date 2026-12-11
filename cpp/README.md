@@ -121,6 +121,6 @@ All solutions use C++23 (`-std=c++23`) and are tested with GCC 15 and Clang 21.
 | 17 | [Sockets with RAII](17-sockets-with-raii/theory.md) | an owning descriptor type, `std::system_error`, partial writes and `SIGPIPE`, a thread-per-client server, clean shutdown with `sigwait` |
 | 18 | [Asynchronous server with Asio](18-async-server-with-asio/theory.md) | `io_context`, coroutines, `cancel_after` timeouts, strands, `signal_set` shutdown, a load generator |
 | 19 | [HTTP server](19-http-server/theory.md) | parsing HTTP/1.1 with `std::expected`, keep-alive and pipelining, safe path resolution, ETags, streaming, lingering close |
-| 20 | OpenSSL wrappers | RAII wrappers for EVP: hashing, HMAC, AES-GCM, Ed25519 |
+| 20 | [OpenSSL wrappers](20-openssl-wrappers/theory.md) | `unique_ptr` handles with `template <auto>` deleters, the error queue as exceptions, `span` and fixed-size key types, a wiping allocator, hashing, HMAC, PBKDF2, AES-GCM, Ed25519 |
 | 21 | TLS with Asio | `asio::ssl::context`, certificate verification |
 | 22 | Capstone | an asynchronous TLS chat server with Asio |
