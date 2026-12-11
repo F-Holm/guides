@@ -1,0 +1,27 @@
+// Dev container for the Git guide. See "Dev containers" in the root README.
+{
+  "name": "Guides: Git",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  // Mount the whole repository (so git works inside), and open this unit.
+  "workspaceMount": "source=${localWorkspaceFolder}/..,target=/workspaces/guides,type=bind",
+  "workspaceFolder": "/workspaces/guides/git",
+  "remoteUser": "vscode",
+
+  // Git and GnuPG come with the base image; Git LFS is added.
+  "features": {
+    "ghcr.io/devcontainers/features/git-lfs:1": {
+      "autoPull": false
+    }
+  },
+
+  "postCreateCommand": "sudo git config --system --add safe.directory /workspaces/guides",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "mhutchie.git-graph"
+      ]
+    }
+  }
+}

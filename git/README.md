@@ -13,6 +13,20 @@ A guide to Git, from the first commit to its internals: the object model, branch
 | `git-lfs` (optional) | large files |
 | a text editor set as `core.editor` | commit messages, interactive rebase |
 
+### Dev container (recommended)
+
+This unit's [dev container](.devcontainer/devcontainer.json) has every tool above preinstalled, so your machine only needs Docker and VS Code (see [Dev containers](../README.md#dev-containers) in the root README):
+
+1. Open `git/git.code-workspace` in VS Code (**File → Open Workspace from File**).
+2. Run **Dev Containers: Reopen in Container** from the command palette. The first build takes a few minutes; later starts are quick.
+
+Notes:
+
+- The image is Ubuntu 24.04 with git, GnuPG, OpenSSH and Git LFS. VS Code copies your `~/.gitconfig` into the container and forwards your SSH agent, so your identity and SSH keys work inside it.
+- Practice repositories created in the exercises belong in a scratch folder (for example `~/scratch` inside the container), not inside this repository.
+
+To install the tools on your own machine instead, follow the steps below.
+
 ### Install
 
 **Debian / Ubuntu / WSL2**
