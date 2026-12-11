@@ -1,0 +1,14 @@
+# Mutants for tests/mutate.sh: "original|replacement" (the first occurrence in src/semver.c).
+# A good test suite fails for every one of them.
+if (len > 1 && s[0] == '0')|if (len > 2 && s[0] == '0')
+return a_num ? -1 : 1;|return a_num ? 1 : -1;
+return (*a == '\0') - (*b == '\0');|return (*b == '\0') - (*a == '\0');
+return an < bn ? -1 : 1;|return an > bn ? -1 : 1;
+if (numeric_rules && n > 1|if (numeric_rules && n > 2
+if (len > SEMVER_MAX_TEXT)|if (len > SEMVER_MAX_TEXT + 1)
+        v->patch = 0;|        (void)0;
+return cmp_ull(an, bn);|return 0;
+if (v > (ULLONG_MAX - d) / 10)|if (0)
+return (*a != '\0') - (*b != '\0');|return 0;
+if (c == 0) {\n        c = cmp_ull(a->minor, b->minor);|if (0) {\n        c = cmp_ull(a->minor, b->minor);
+if (p != rest) {|if (0) {

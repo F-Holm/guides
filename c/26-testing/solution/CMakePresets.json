@@ -1,0 +1,46 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "dev",
+      "displayName": "Debug + ASan/UBSan",
+      "binaryDir": "${sourceDir}/build-cmake/dev",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "SANITIZE": "ON" }
+    },
+    {
+      "name": "release",
+      "binaryDir": "${sourceDir}/build-cmake/release",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "coverage",
+      "binaryDir": "${sourceDir}/build-cmake/coverage",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "COVERAGE": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "dev", "configurePreset": "dev" },
+    { "name": "release", "configurePreset": "release" },
+    { "name": "coverage", "configurePreset": "coverage" }
+  ],
+  "testPresets": [
+    {
+      "name": "dev",
+      "configurePreset": "dev",
+      "output": { "outputOnFailure": true },
+      "execution": { "jobs": 4, "timeout": 60 }
+    },
+    { "name": "release", "inherits": "dev", "configurePreset": "release" },
+    { "name": "coverage", "inherits": "dev", "configurePreset": "coverage" }
+  ],
+  "workflowPresets": [
+    {
+      "name": "dev",
+      "steps": [
+        { "type": "configure", "name": "dev" },
+        { "type": "build", "name": "dev" },
+        { "type": "test", "name": "dev" }
+      ]
+    }
+  ]
+}
