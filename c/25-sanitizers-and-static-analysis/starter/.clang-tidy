@@ -1,0 +1,15 @@
+# clang-tidy configuration. clang-tidy finds it automatically for every file below
+# this folder. Each "-check" removes a check that is too noisy for these programs.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  cert-*,
+  -cert-err33-c,
+  clang-analyzer-*,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  misc-*,
+  -misc-include-cleaner,
+  performance-*,
+  portability-*
+WarningsAsErrors: ''

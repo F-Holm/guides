@@ -1,0 +1,20 @@
+# "program tool" pairs that must report the starter's bugs (tests/tools.sh --expect).
+# Each bug is listed with the tools that find it reliably on this setup.
+shout   address
+shout   valgrind
+history address
+history valgrind
+history clang-analyzer
+history fanalyzer
+words   address
+words   valgrind
+words   clang-analyzer
+stats   undefined
+counter thread
+counter valgrind
+options memory
+options valgrind
+options clang-analyzer
+config  valgrind
+config  clang-analyzer
+config  cppcheck
