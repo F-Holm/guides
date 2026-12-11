@@ -14,6 +14,21 @@ A guide to PowerShell 7 (`pwsh`, cross-platform): the object pipeline, scripting
 | VS Code + PowerShell extension (optional) | editing and graphical debugging |
 | `openssl` (optional) | cross-checking the crypto exercises |
 
+### Dev container (recommended)
+
+This unit's [dev container](.devcontainer/devcontainer.json) has every tool above preinstalled, so your machine only needs Docker and VS Code (see [Dev containers](../README.md#dev-containers) in the root README):
+
+1. Open `powershell/powershell.code-workspace` in VS Code (**File → Open Workspace from File**).
+2. Run **Dev Containers: Reopen in Container** from the command palette. The first build takes a few minutes; later starts are quick.
+
+Notes:
+
+- The image is Ubuntu 24.04 with PowerShell 7, Pester and PSScriptAnalyzer. The integrated terminal opens `pwsh` by default.
+- The workspace has launch configurations for the current script, for its Pester tests, and for attaching to another PowerShell process (`Enter-PSHostProcess`, exercise 12).
+- Windows-only features (the registry, Windows services, WMI/CIM) are not available on Linux. The exercises point out where they apply and offer a cross-platform alternative.
+
+To install the tools on your own machine instead, follow the steps below.
+
 ### Install
 
 **Windows**

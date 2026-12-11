@@ -1,0 +1,45 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "terminal.integrated.defaultProfile.linux": "pwsh",
+    "powershell.scriptAnalysis.enable": true
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-vscode-remote.remote-containers",
+      "ms-vscode.powershell"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "PowerShell: run the current file",
+        "type": "PowerShell",
+        "request": "launch",
+        "script": "${file}",
+        "cwd": "${fileDirname}"
+      },
+      {
+        "name": "PowerShell: run Pester tests of the current file",
+        "type": "PowerShell",
+        "request": "launch",
+        "script": "Invoke-Pester -Path '${file}' -Output Detailed",
+        "cwd": "${fileDirname}"
+      },
+      {
+        "name": "PowerShell: attach to a host process",
+        "type": "PowerShell",
+        "request": "attach",
+        "processId": "${command:PickPSHostProcess}",
+        "runspaceId": 1
+      }
+    ]
+  }
+}

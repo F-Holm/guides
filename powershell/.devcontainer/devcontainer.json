@@ -1,0 +1,27 @@
+// Dev container for the PowerShell guide. See "Dev containers" in the root README.
+{
+  "name": "Guides: PowerShell",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  // Mount the whole repository (so git works inside), and open this unit.
+  "workspaceMount": "source=${localWorkspaceFolder}/..,target=/workspaces/guides,type=bind",
+  "workspaceFolder": "/workspaces/guides/powershell",
+  "remoteUser": "vscode",
+
+  // PowerShell 7, with Pester and PSScriptAnalyzer from the PowerShell Gallery.
+  "features": {
+    "ghcr.io/devcontainers/features/powershell:1": {
+      "modules": "Pester,PSScriptAnalyzer"
+    }
+  },
+
+  "postCreateCommand": "sudo git config --system --add safe.directory /workspaces/guides",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.powershell"
+      ]
+    }
+  }
+}
