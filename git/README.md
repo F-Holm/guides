@@ -10,6 +10,7 @@ A guide to Git, from the first commit to its internals: the object model, branch
 |------|----------|
 | `git` ≥ 2.40 | everything |
 | `gnupg` and/or `openssh` | signing commits and tags |
+| `git subtree` | exercise 11. It comes with git on Debian, Ubuntu and macOS (Homebrew), and in the package `git-subtree` on Fedora |
 | `git-lfs` (optional) | large files |
 | a text editor set as `core.editor` | commit messages, interactive rebase |
 
@@ -22,7 +23,7 @@ This unit's [dev container](.devcontainer/devcontainer.json) has every tool abov
 
 Notes:
 
-- The image is Ubuntu 24.04 with git, GnuPG, OpenSSH and Git LFS. VS Code copies your `~/.gitconfig` into the container and forwards your SSH agent, so your identity and SSH keys work inside it.
+- The image is Ubuntu 26.04 with git (and its manual: `git help rebase`), GnuPG, OpenSSH, Git LFS, shellcheck, nano and vim. VS Code copies your `~/.gitconfig` into the container and forwards your SSH agent, so your identity and SSH keys work inside it.
 - Practice repositories created in the exercises belong in a scratch folder (for example `~/scratch` inside the container), not inside this repository.
 
 To install the tools on your own machine instead, follow the steps below.
@@ -39,7 +40,7 @@ sudo apt install git gnupg openssh-client git-lfs
 **Fedora**
 
 ```sh
-sudo dnf install git gnupg2 openssh-clients git-lfs
+sudo dnf install git git-subtree gnupg2 openssh-clients git-lfs
 ```
 
 **macOS** (Homebrew)
