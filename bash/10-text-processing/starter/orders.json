@@ -1,0 +1,64 @@
+{
+  "currency": "EUR",
+  "orders": [
+    {
+      "id": 1001,
+      "customer": {
+        "name": "Ana Gómez",
+        "city": "Rosario"
+      },
+      "paid": true,
+      "items": [
+        {
+          "product": "keyboard",
+          "price": 45.5,
+          "units": 2
+        },
+        {
+          "product": "mouse, wireless",
+          "price": 19.99,
+          "units": 1
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "customer": {
+        "name": "Luis \"Lucho\" Paz",
+        "city": null
+      },
+      "paid": false,
+      "items": [
+        {
+          "product": "screen",
+          "price": 210,
+          "units": 1
+        }
+      ]
+    },
+    {
+      "id": 1003,
+      "customer": {
+        "name": "Zoe",
+        "city": "Lima"
+      },
+      "paid": true,
+      "items": []
+    },
+    {
+      "id": 1004,
+      "customer": {
+        "name": "Ana Gómez",
+        "city": "Rosario"
+      },
+      "paid": true,
+      "items": [
+        {
+          "product": "mouse, wireless",
+          "price": 19.99,
+          "units": 3
+        }
+      ]
+    }
+  ]
+}
