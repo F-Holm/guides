@@ -81,4 +81,4 @@ git config --global --list
 | 11 | [Submodules and subtrees](11-submodules-and-subtrees/theory.md) | adding, updating, changing and removing them; which one to use |
 | 12 | [Signed commits](12-signed-commits/theory.md) | SSH and GPG signing, `verify-commit`, allowed signers, signed tags, auditing a history |
 | 13 | [Workflows](13-workflows/theory.md) | trunk-based development, feature and release branches, squash, Conventional Commits, semantic versions, changelogs |
-| 14 | Capstone | recover and clean up the history of a broken repository |
+| 14 | [Capstone](14-capstone/theory.md) | recover and clean up a broken repository: objects, refs, history, a leaked secret, a release |
