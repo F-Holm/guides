@@ -3,7 +3,7 @@
 FROM ubuntu:26.04
 
 ARG USERNAME=dev
-ENV DEBIAN_FRONTEND=noninteractive
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
 
 # unminimize restores the man pages the base image strips (man bash, man 1 awk, ...).
 RUN apt-get update \
