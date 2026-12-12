@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# label.sh DEST TITLE FILE...: copies the files to the folder DEST, with the
+# title before their names, and writes an index.
+# THIS VERSION IS FULL OF MISTAKES.
+
+dest = $1
+title=$2
+shift 2
+
+mkdir -p $dest
+for file in $*; do
+    name=$(basename $file)
+    cp $file $dest/$title_$name
+done
+
+echo $title > $dest/index.txt
+ls $dest >> $dest/index.txt
+
+echo '$title: $# files'
+echo It's done. The price is "$5" for each.

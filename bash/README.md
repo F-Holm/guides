@@ -78,7 +78,7 @@ Without `DIR`, they test the reference solution. All the scripts pass `shellchec
 | # | Exercise | Topics |
 |---|----------|--------|
 | 01 | [Shell basics](01-shell-basics/theory.md) | commands, navigation, files and permissions, globs and braces, uncomfortable names, help and `man` |
-| 02 | Variables and quoting | assignment, single vs double quotes, word splitting |
+| 02 | [Variables and quoting](02-variables-and-quoting/theory.md) | assignment, the environment, word splitting, kinds of quotes, `"$@"`, shellcheck |
 | 03 | Expansions | parameter, command, arithmetic, brace and tilde expansion |
 | 04 | Conditionals and tests | `if`, `[[ ]]`, `case`, string and file tests |
 | 05 | Loops | `for`, `while`, `until`, reading files line by line |
