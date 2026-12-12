@@ -73,7 +73,7 @@ git config --global --list
 | 04 | [Merge vs rebase](04-merge-vs-rebase/theory.md) | fast-forward, three-way merges, conflicts, `rebase`, `--no-ff` |
 | 05 | [Remotes](05-remotes/theory.md) | `clone`, `fetch`, `pull`, `push`, tracking branches, rejected and forced pushes, a second remote |
 | 06 | [Rewriting history](06-rewriting-history/theory.md) | `commit --amend`, interactive rebase, `--fixup`, splitting commits, `reset`, `revert`, `cherry-pick` |
-| 07 | Stash and worktrees | `stash`, `worktree` |
+| 07 | [Stash and worktrees](07-stash-and-worktrees/theory.md) | `stash`, `stash branch`, `worktree`, which one to use |
 | 08 | Finding bugs and lost work | `bisect` (including `bisect run`), `blame`, `reflog` |
 | 09 | Hooks | client-side hooks, a pre-commit linter, commit-msg checks |
 | 10 | Configuration and aliases | config levels, aliases, `.gitattributes`, `.gitignore` |
