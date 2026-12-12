@@ -83,7 +83,7 @@ Without `DIR`, they test the reference solution. All the scripts pass `shellchec
 | 04 | [Conditionals and tests](04-conditionals-and-tests/theory.md) | `if`, `[[ ]]`, `(( ))`, `case`, string and file tests, regular expressions, validating input |
 | 05 | [Loops](05-loops/theory.md) | `for`, `while`, `until`, reading files line by line, pipes and subshells, retrying a command |
 | 06 | [Functions](06-functions/theory.md) | arguments, `local`, return values, references, libraries with `source`, the shape of a script |
-| 07 | Arrays | indexed and associative arrays, `mapfile` |
+| 07 | [Arrays](07-arrays/theory.md) | indexed and associative arrays, `mapfile`, building commands, counting, passing arrays to functions |
 | 08 | Exit codes and strict mode | `$?`, `set -euo pipefail` and its pitfalls, `||`/`&&` |
 | 09 | Redirection and pipes | file descriptors, here documents, process substitution |
 | 10 | Text processing | `grep`, `sed`, `awk`, `sort`, `uniq`, `cut`, `jq` |
