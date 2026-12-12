@@ -1,0 +1,9 @@
+[project]
+name = "streams"
+version = "0.1.0"
+description = "Exercise 07 of the Python guide"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
