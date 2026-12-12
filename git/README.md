@@ -74,7 +74,7 @@ git config --global --list
 | 05 | [Remotes](05-remotes/theory.md) | `clone`, `fetch`, `pull`, `push`, tracking branches, rejected and forced pushes, a second remote |
 | 06 | [Rewriting history](06-rewriting-history/theory.md) | `commit --amend`, interactive rebase, `--fixup`, splitting commits, `reset`, `revert`, `cherry-pick` |
 | 07 | [Stash and worktrees](07-stash-and-worktrees/theory.md) | `stash`, `stash branch`, `worktree`, which one to use |
-| 08 | Finding bugs and lost work | `bisect` (including `bisect run`), `blame`, `reflog` |
+| 08 | [Finding bugs and lost work](08-finding-bugs-and-lost-work/theory.md) | `bisect` (including `bisect run`), `blame`, `log -S`/`-L`, `reflog`, `fsck` |
 | 09 | Hooks | client-side hooks, a pre-commit linter, commit-msg checks |
 | 10 | Configuration and aliases | config levels, aliases, `.gitattributes`, `.gitignore` |
 | 11 | Submodules and subtrees | adding, updating and removing them |
