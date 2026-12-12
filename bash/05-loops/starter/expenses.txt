@@ -1,0 +1,9 @@
+# DATE       AMOUNT  DESCRIPTION
+2026-01-03   12.50   bread and milk
+2026-01-04  340.00   rent, first half
+
+2026-01-09    7.05   coffee with C:\temp, a strange bar
+	2026-01-15	30	books
+2026-01-20   -15.00  refund *
+2026-01-21   a lot   present
+2026-01-30    0.99   the last line has no newline
