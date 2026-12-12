@@ -13,6 +13,7 @@ A guide to Bash 5 scripting: the shell's syntax and expansions, writing robust s
 | `shellcheck`, `shfmt` | linting and formatting |
 | `bats` (bats-core) | testing scripts |
 | `jq` | processing JSON |
+| `bashdb` (optional) | a debugger with breakpoints (14) |
 | `curl`, `netcat` | networking |
 | `openssl`, `gnupg`, `openssh-client` | cryptography from the command line |
 
@@ -26,7 +27,7 @@ This unit's [dev container](.devcontainer/devcontainer.json) has every tool abov
 Notes:
 
 - The image is Ubuntu 26.04 with bash 5.3, the GNU tools and their man pages, so the same commands work on every host, including macOS, which ships Bash 3.2 and BSD tools. Ubuntu 26.04 replaced GNU coreutils with their Rust rewrite (uutils) by default; the image swaps the GNU versions back (`ls --version` says `GNU coreutils`).
-- bashdb is no longer packaged by Ubuntu. The workspace's **Bash Debug** extension bundles it, and its launch configuration debugs the open script with breakpoints.
+- [bashdb](https://github.com/Trepan-Debuggers/bashdb), the debugger of exercise 14, is no longer packaged by Ubuntu, so the image builds it. In VS Code, the **Bash Debug** extension has its own copy, and the workspace's launch configuration debugs the open script with breakpoints.
 
 To install the tools on your own machine instead, follow the steps below.
 
