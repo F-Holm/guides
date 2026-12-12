@@ -84,7 +84,7 @@ Without `DIR`, they test the reference solution. All the scripts pass `shellchec
 | 05 | [Loops](05-loops/theory.md) | `for`, `while`, `until`, reading files line by line, pipes and subshells, retrying a command |
 | 06 | [Functions](06-functions/theory.md) | arguments, `local`, return values, references, libraries with `source`, the shape of a script |
 | 07 | [Arrays](07-arrays/theory.md) | indexed and associative arrays, `mapfile`, building commands, counting, passing arrays to functions |
-| 08 | Exit codes and strict mode | `$?`, `set -euo pipefail` and its pitfalls, `||`/`&&` |
+| 08 | [Exit codes and strict mode](08-exit-codes-and-strict-mode/theory.md) | exit codes, `set -euo pipefail` and its pitfalls, `ERR` traps, all-or-nothing changes |
 | 09 | Redirection and pipes | file descriptors, here documents, process substitution |
 | 10 | Text processing | `grep`, `sed`, `awk`, `sort`, `uniq`, `cut`, `jq` |
 | 11 | Processes and job control | background jobs, `wait`, `xargs -P`, subshells |

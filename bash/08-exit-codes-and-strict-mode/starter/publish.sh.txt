@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# publish.sh SOURCE DEST: converts the pages SOURCE/*.txt to DEST/*.html.
+# It works when everything goes well. When something fails, it says "Published"
+# anyway, and leaves a broken site.
+
+src=$1
+dest=$2
+
+rm -rf $dest/*
+mkdir -p $dest
+cd $src
+for page in *.txt; do
+    ${CONVERT:-cat} $page | sed 's/^/<p>/' > $dest/${page%.txt}.html
+done
+todo=$(cat *.txt | grep -c TODO)
+echo "Published $(ls $dest | wc -l) pages, with $todo TODO"

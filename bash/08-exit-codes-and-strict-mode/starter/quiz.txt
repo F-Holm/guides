@@ -1,0 +1,13 @@
+# Each script starts with `set -euo pipefail`. Does it print "end"?
+# Write yes or no after the number, in a file with ten lines: "1 yes"...
+
+1   false || true;                                  echo end
+2   if grep -q nosuch /etc/passwd; then :; fi;      echo end
+3   n=0; ((n++));                                   echo end
+4   x=$(false);                                     echo end
+5   f() { local x=$(false); }; f;                   echo end
+6   echo "value: $(false)";                         echo end
+7   grep -c nosuch /etc/passwd | cat;               echo end
+8   [[ -e /nosuch ]] && echo there;                 echo end
+9   f() { [[ -e /nosuch ]] && echo there; }; f;     echo end
+10  f() { false; echo "in f"; }; f || true;         echo end
