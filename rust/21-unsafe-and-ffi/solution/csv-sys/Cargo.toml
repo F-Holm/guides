@@ -1,0 +1,13 @@
+[package]
+name = "csv-sys"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+links = "csv_demo"
+
+[lints]
+workspace = true
+
+[build-dependencies]
+cc = "1"

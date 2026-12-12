@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["ringbuf", "csv-sys", "csv", "running-stats"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+
+[workspace.lints.rust]
+# Already the default in edition 2024 as a warning. In an `unsafe fn` too,
+# each unsafe operation needs its own block.
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "warn"
+missing_safety_doc = "warn"
