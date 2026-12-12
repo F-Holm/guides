@@ -1,8 +1,6 @@
 # Bash
 
-> **Status: in progress.** Exercises with a link are complete; the others are coming.
-
-A guide to Bash 5 scripting: the shell's syntax and expansions, writing robust scripts, text processing, processes and signals, networking and cryptography from the command line, linting with shellcheck, testing with bats, and debugging.
+A complete guide to Bash 5 scripting: the shell's syntax and expansions, writing robust scripts, text processing, processes and signals, networking and cryptography from the command line, linting with shellcheck, testing with bats, and debugging.
 
 ## Dependencies
 
@@ -75,7 +73,7 @@ DIR=~/scratch/tidy bats 01-shell-basics/solution/tidy.bats
 
 Without `DIR`, they test the reference solution. All the scripts pass `shellcheck`, and are formatted with `shfmt`, which reads the style from [`.editorconfig`](.editorconfig). [`.shellcheckrc`](.shellcheckrc) has the options of `shellcheck`.
 
-## Planned exercises
+## Exercises
 
 | # | Exercise | Topics |
 |---|----------|--------|
