@@ -94,7 +94,7 @@ uv run python -m pytest
 | 03 | [Syntax and data types](03-syntax-and-data-types/theory.md) | numbers and `Decimal`, strings, lists, tuples, dicts, sets, comprehensions, `match` |
 | 04 | [Functions and closures](04-functions-and-closures/theory.md) | kinds of parameters, closures, `nonlocal`, decorators, `functools`, `inspect.signature` |
 | 05 | [Classes and dataclasses](05-classes-and-dataclasses/theory.md) | classes, properties, inheritance, special methods, `dataclasses`, `enum`, values and entities |
-| 06 | Exceptions and context managers | `try`/`except`, exception groups, `with`, `contextlib` |
+| 06 | [Exceptions and context managers](06-exceptions-and-context-managers/theory.md) | `try`, your own errors and their causes, exception groups, `with`, `contextlib` |
 | 07 | Iterators and generators | the iterator protocol, `yield`, `itertools` |
 | 08 | Type hints | annotations, generics, `Protocol`, mypy |
 | 09 | Modules and packages | imports, `__init__.py`, namespace packages |
