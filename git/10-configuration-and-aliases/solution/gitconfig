@@ -1,0 +1,26 @@
+# ~/.gitconfig
+[user]
+	name = Ana
+	email = ana@home.example
+
+[init]
+	defaultBranch = main
+
+[pull]
+	ff = only
+
+[merge]
+	conflictStyle = zdiff3
+
+[alias]
+	last = log -1 --stat
+	unstage = restore --staged --
+	graph = log --graph --oneline --all
+	# The branches merged in main, except main and the current one. With the !, this
+	# is a shell command. `xargs -r` does nothing without input.
+	cleanup = "!git branch --merged main --format='%(refname:short)' | grep -vxF -e main -e \"$(git branch --show-current)\" | xargs -r git branch -d"
+
+# Last, so that it wins over the values above. The / at the end means "and
+# everything below".
+[includeIf "gitdir:~/work/"]
+	path = ~/.gitconfig-work

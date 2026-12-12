@@ -1,0 +1,3 @@
+# ~/.gitconfig-work, included from ~/.gitconfig for the repositories in ~/work/
+[user]
+	email = ana@work.example

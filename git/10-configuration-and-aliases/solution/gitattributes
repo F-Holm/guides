@@ -1,0 +1,9 @@
+# Text files are stored with LF, and Git decides which files are text.
+*       text=auto
+
+# These need an ending on every system.
+*.sh    text eol=lf
+*.bat   text eol=crlf
+
+# Never convert, and do not try to show differences.
+*.png   binary

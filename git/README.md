@@ -76,7 +76,7 @@ git config --global --list
 | 07 | [Stash and worktrees](07-stash-and-worktrees/theory.md) | `stash`, `stash branch`, `worktree`, which one to use |
 | 08 | [Finding bugs and lost work](08-finding-bugs-and-lost-work/theory.md) | `bisect` (including `bisect run`), `blame`, `log -S`/`-L`, `reflog`, `fsck` |
 | 09 | [Hooks](09-hooks/theory.md) | `pre-commit`, `commit-msg` and `pre-push`, checking the index, `core.hooksPath`, limits |
-| 10 | Configuration and aliases | config levels, aliases, `.gitattributes`, `.gitignore` |
+| 10 | [Configuration and aliases](10-configuration-and-aliases/theory.md) | config levels, `includeIf`, aliases, `.gitattributes` and line endings, `.gitignore` |
 | 11 | Submodules and subtrees | adding, updating and removing them |
 | 12 | Signed commits | GPG and SSH signing, `verify-commit`, allowed signers |
 | 13 | Workflows | trunk-based development, feature branches, Conventional Commits |

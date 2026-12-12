@@ -1,0 +1,13 @@
+# Results of the build
+/build/
+
+# Logs, except one
+*.log
+!important.log
+
+# Secrets
+.env
+
+# The folder has to exist, but its contents are the users'
+/uploads/*
+!/uploads/.gitkeep
