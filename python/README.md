@@ -89,7 +89,7 @@ uv run python -m pytest
 
 | # | Exercise | Topics |
 |---|----------|--------|
-| 01 | The interpreter and virtual environments | the REPL, `venv`, `pip`, `sys.path` |
+| 01 | [The interpreter and virtual environments](01-interpreter-and-virtual-environments/theory.md) | the REPL, `python -m`, `sys.path`, `venv`, `pip`, tracebacks |
 | 02 | Packaging | `pyproject.toml`, `uv`, lock files, entry points, building wheels |
 | 03 | Syntax and data types | numbers, strings, lists, dicts, sets, comprehensions |
 | 04 | Functions and closures | arguments, `*args`/`**kwargs`, closures, decorators |
