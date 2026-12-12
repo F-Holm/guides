@@ -71,7 +71,7 @@ git config --global --list
 | 02 | [The object model](02-the-object-model/theory.md) | blobs, trees, commits, tags and refs; `cat-file`, `hash-object`, `mktree`, `commit-tree`; reading an object without Git |
 | 03 | [Branching](03-branching/theory.md) | branches as pointers, `switch`, carrying changes along, `HEAD`, detached `HEAD` |
 | 04 | [Merge vs rebase](04-merge-vs-rebase/theory.md) | fast-forward, three-way merges, conflicts, `rebase`, `--no-ff` |
-| 05 | Remotes | `clone`, `fetch`, `pull`, `push`, tracking branches |
+| 05 | [Remotes](05-remotes/theory.md) | `clone`, `fetch`, `pull`, `push`, tracking branches, rejected and forced pushes, a second remote |
 | 06 | Rewriting history | `commit --amend`, interactive rebase, `reset`, `revert` |
 | 07 | Stash and worktrees | `stash`, `worktree` |
 | 08 | Finding bugs and lost work | `bisect` (including `bisect run`), `blame`, `reflog` |
