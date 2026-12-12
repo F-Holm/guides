@@ -9,6 +9,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends openssl netcat-openbsd \
  && rm -rf /var/lib/apt/lists/*
 
-# Command-line tools, isolated from the projects' own environments.
-ENV UV_TOOL_DIR=/usr/local/uv-tools UV_TOOL_BIN_DIR=/usr/local/bin
-RUN uv tool install ruff && uv tool install mypy
+# Command-line tools, isolated from the projects' own environments. The folders are only
+# set here, so that `uv tool install` in the container uses the ones of the user.
+RUN export UV_TOOL_DIR=/usr/local/uv-tools UV_TOOL_BIN_DIR=/usr/local/bin \
+ && uv tool install ruff && uv tool install mypy
