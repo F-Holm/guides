@@ -1,0 +1,8 @@
+# Read by shfmt, on the command line and in the editor.
+root = true
+
+[*.{sh,bash,bats}]
+indent_style = space
+indent_size = 4
+switch_case_indent = true
+space_redirects = true

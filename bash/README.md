@@ -63,11 +63,21 @@ bash --version | head -1     # 5.x
 shellcheck --version && shfmt --version && bats --version
 ```
 
+### The tests
+
+Each `solution/` has its tests, written for [bats](https://bats-core.readthedocs.io) (exercise 17 explains it). Run them on **your** scripts by saying in which folder they are:
+
+```sh
+DIR=~/scratch/tidy bats 01-shell-basics/solution/tidy.bats
+```
+
+Without `DIR`, they test the reference solution. All the scripts pass `shellcheck`, and are formatted with `shfmt`, which reads the style from [`.editorconfig`](.editorconfig).
+
 ## Planned exercises
 
 | # | Exercise | Topics |
 |---|----------|--------|
-| 01 | Shell basics | commands, navigation, globbing, help and `man` |
+| 01 | [Shell basics](01-shell-basics/theory.md) | commands, navigation, files and permissions, globs and braces, uncomfortable names, help and `man` |
 | 02 | Variables and quoting | assignment, single vs double quotes, word splitting |
 | 03 | Expansions | parameter, command, arithmetic, brace and tilde expansion |
 | 04 | Conditionals and tests | `if`, `[[ ]]`, `case`, string and file tests |
