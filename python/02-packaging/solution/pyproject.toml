@@ -1,0 +1,26 @@
+[project]
+name = "guides-slug"
+version = "1.2.0"
+description = "Turns titles into names for files and URLs"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["text-unidecode>=1.3"]
+
+# The command `slug` calls the function main of the module slug.cli.
+[project.scripts]
+slug = "slug.cli:main"
+
+# Only for the development. The users of the package do not install them.
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+# The name of the import is different from the one of the package.
+[tool.uv.build-backend]
+module-name = "slug"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
