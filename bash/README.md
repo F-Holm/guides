@@ -95,5 +95,5 @@ Without `DIR`, they test the reference solution. All the scripts pass `shellchec
 | 14 | [Debugging](14-debugging/theory.md) | `shellcheck`, `set -x` and `PS4`, `trap ... DEBUG`, call traces, `bashdb`, profiling |
 | 15 | [Networking](15-networking/theory.md) | `curl`, `/dev/tcp`, `nc`, `socat`, a tiny HTTP client and server |
 | 16 | [Cryptography from the command line](16-cryptography/theory.md) | `sha256sum`, signatures with `ssh-keygen`, `gpg` and `openssl`, encryption with a password, certificates, TOTP |
-| 17 | Testing with bats | tests, setup/teardown, mocking commands |
+| 17 | [Testing with bats](17-testing-with-bats/theory.md) | `@test`, `run`, setup/teardown, faking commands, mutation testing |
 | 18 | Capstone | a robust, tested automation script (backups with encryption and rotation) |

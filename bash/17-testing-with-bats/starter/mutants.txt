@@ -1,0 +1,26 @@
+# Each line has a description of a bug, a tab, and the sed command that introduces it.
+the limit itself is not reported	s/percent >= limit/percent > limit/
+the default limit is another	s/^limit=90/limit=80/
+-l is ignored	s/limit=\$OPTARG/:/
+it stops at the first full disk	s/^(        printf .* >> "\$reported")$/\1; break/
+it stops at the first disk that is not full	s/(percent >= limit\)\)) \|\| continue/\1 || break/
+the paths with spaces are cut	s/read -r percent path/read -r percent path _/
+it reports again every time	s/^        printf .* >> "\$reported"$/        :/
+it never reports again, not even the next day	s/\$\(date \+%F\)/all/
+/data counts as reported if /data2 was	s/grep -qxF/grep -qF/
+a . in a path matches anything	s/grep -qxF/grep -qx/
+what could not be sent counts as reported	s/^        code=1$/        code=1; printf '%s\\n' "$path" >> "$reported"/
+a failure has the code 0	s/^        code=1$/        :/
+a failure stops the rest	s/^        code=1$/        exit 1/
+it only tries once	s/for attempt in 1 2 3/for attempt in 3/
+it tries four times	s/for attempt in 1 2 3/for attempt in 1 2 3 4/
+it does not stop trying after a success	s/return 0/:/
+it does not wait between attempts	s/\|\| sleep "\$attempt"/|| :/
+it waits after the last attempt	s/\(\(attempt == 3\)\) \|\| sleep/sleep/
+an HTTP error is a success	s/curl -fsS/curl -sS/
+the message does not say the host	s/\$host: \$path/$path/
+the message has the wrong percentage	s/at \$percent%/at $limit%/
+the URL is lost	s/-- "\$url"/-- "http:\/\/localhost"/
+the number of arguments is not checked	s/\(\(\$# != 1\)\) \|\| //
+the limit is not checked	s/ \|\| \[\[ ! \$limit .* \]\]; then/; then/
+a wrong use has the code 1	s/exit 2/exit 1/
