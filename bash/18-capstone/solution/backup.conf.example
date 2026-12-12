@@ -1,0 +1,18 @@
+# Copy it to ~/.config/backup.conf. ~/ is your home folder. Nothing else is expanded.
+# The values have no quotes, and can contain spaces.
+
+source = ~/Documents
+source = ~/projects
+exclude = node_modules
+exclude = *.tmp
+
+# It must exist. Ideally, it is in another disk.
+dest = /mnt/backups
+
+# Create it with: (umask 077 && openssl rand -base64 32 > ~/.config/backup.password)
+# Keep another copy somewhere else! Without it, the backups are useless.
+password_file = ~/.config/backup.password
+
+keep_daily = 7
+keep_weekly = 4
+keep_monthly = 12
