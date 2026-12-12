@@ -1,6 +1,6 @@
 # Python
 
-> **Status: planned.** This README lists the dependencies and the planned exercises. The exercises will follow the same layout as the [C guide](../c/README.md), with a `pyproject.toml` project in each `solution/`.
+> **Status: in progress.** Exercises with a link are complete; the others are coming.
 
 A guide to Python 3.12+: the language, virtual environments and packaging (venv, pip, uv, `pyproject.toml`), typing, testing with pytest, debugging, concurrency and asyncio, networking, web APIs with FastAPI, and cryptography and TLS.
 
@@ -64,6 +64,26 @@ uv python install 3.12           # optional: a uv-managed interpreter
 ```sh
 python3 --version && uv --version && ruff --version && mypy --version
 ```
+
+### The solutions
+
+From exercise 02 on, each `solution/` is a small project, with a `pyproject.toml` and its tests. `uv run` creates the virtual environment, with the exact versions of `uv.lock`:
+
+```sh
+cd 03-syntax-and-data-types/solution
+uv run pytest
+```
+
+To check **your** work, start a project with the same file names, copy the `tests/` folder of the solution into it, and run `uv run pytest` there:
+
+```sh
+uv init --bare --python 3.12 ~/scratch/words && cd ~/scratch/words
+uv add --dev pytest
+cp -r /path/to/guides/python/03-syntax-and-data-types/solution/tests .
+uv run python -m pytest
+```
+
+`python -m pytest` adds the current folder to the places where Python looks for modules. All the code passes `ruff check` and `ruff format --check`, with the style of [`ruff.toml`](ruff.toml), and, from exercise 08 on, `mypy --strict`.
 
 ## Planned exercises
 

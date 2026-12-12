@@ -1,0 +1,13 @@
+# The style of all the Python code of the guide: `ruff check` and `ruff format`.
+target-version = "py312"
+line-length = 92
+
+[lint]
+select = [
+    "E", "W", "F", # the classic mistakes (pycodestyle, pyflakes)
+    "I",           # the order of the imports
+    "B",           # probable bugs
+    "UP",          # old syntax
+    "SIM", "C4",   # code that can be simpler
+    "RUF",
+]

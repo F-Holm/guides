@@ -12,7 +12,7 @@ The guides cover more than the language syntax. They also cover everything you n
 | [C++](cpp/README.md) | Complete | make & CMake, vcpkg/Conan, GoogleTest, Asio, OpenSSL |
 | [Rust](rust/README.md) | Complete | cargo, gdb & lldb, tokio, axum, RustCrypto, rustls, FFI |
 | [Java](java/README.md) | Planned | Maven & Gradle, JUnit, Spring Boot, JCA, TLS |
-| [Python](python/README.md) | Planned | venv & uv, pytest, asyncio, FastAPI, cryptography |
+| [Python](python/README.md) | In progress | venv & uv, pytest, asyncio, FastAPI, cryptography |
 | [SQL](sql/README.md) | Planned | PostgreSQL, query plans, transactions, pgcrypto |
 | [MongoDB](mongodb/README.md) | Planned | mongosh, aggregation, schema design, drivers |
 | [Bash](bash/README.md) | Complete | scripting, text processing, shellcheck, bats |
