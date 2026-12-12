@@ -87,7 +87,7 @@ Without `DIR`, they test the reference solution. All the scripts pass `shellchec
 | 08 | [Exit codes and strict mode](08-exit-codes-and-strict-mode/theory.md) | exit codes, `set -euo pipefail` and its pitfalls, `ERR` traps, all-or-nothing changes |
 | 09 | [Redirection and pipes](09-redirection-and-pipes/theory.md) | file descriptors, the order of redirections, groups, here documents, process substitution |
 | 10 | [Text processing](10-text-processing/theory.md) | `grep`, regular expressions, `sed`, `awk`, `sort`, `uniq`, `cut`, `jq` |
-| 11 | Processes and job control | background jobs, `wait`, `xargs -P`, subshells |
+| 11 | [Processes and job control](11-processes-and-job-control/theory.md) | background jobs, `wait`, running in parallel with a limit, `xargs -P`, subshells, time limits, `flock` |
 | 12 | Traps and signals | `trap`, cleanup on exit, temporary files |
 | 13 | Argument parsing | `getopts`, long options, usage messages |
 | 14 | Debugging | `bash -x`/`set -x`, `PS4`, `trap ... DEBUG`, shellcheck, bashdb |
