@@ -78,7 +78,7 @@ git config --global --list
 | 08 | [Finding bugs and lost work](08-finding-bugs-and-lost-work/theory.md) | `bisect` (including `bisect run`), `blame`, `log -S`/`-L`, `reflog`, `fsck` |
 | 09 | [Hooks](09-hooks/theory.md) | `pre-commit`, `commit-msg` and `pre-push`, checking the index, `core.hooksPath`, limits |
 | 10 | [Configuration and aliases](10-configuration-and-aliases/theory.md) | config levels, `includeIf`, aliases, `.gitattributes` and line endings, `.gitignore` |
-| 11 | Submodules and subtrees | adding, updating and removing them |
+| 11 | [Submodules and subtrees](11-submodules-and-subtrees/theory.md) | adding, updating, changing and removing them; which one to use |
 | 12 | Signed commits | GPG and SSH signing, `verify-commit`, allowed signers |
 | 13 | Workflows | trunk-based development, feature branches, Conventional Commits |
 | 14 | Capstone | recover and clean up the history of a broken repository |
