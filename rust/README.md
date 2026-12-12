@@ -93,6 +93,6 @@ rust-gdb --version && rust-lldb --version
 | 17 | [Serialization with serde](17-serialization-with-serde/theory.md) | a configuration converter: derives and attributes, enum representations, `with` modules, a hand-written `Visitor`, a `Serializer` for environment variables, borrowing, JSON/TOML/postcard |
 | 18 | [Cryptography with RustCrypto](18-cryptography-with-rustcrypto/theory.md) | file encryption and signing: `sha2`, `hmac`, constant-time comparison, `aes-gcm` in chunks (STREAM), `argon2`, `ed25519-dalek` with PEM keys, `zeroize`, checks against OpenSSL |
 | 19 | [TLS with rustls](19-tls-with-rustls/theory.md) | private notes over mutual TLS: a development CA with `rcgen`, `tokio-rustls` server and client, client certificates as identities, ALPN, `close_notify`, reading handshake errors |
-| 20 | CLIs with clap | arguments, subcommands, exit codes |
+| 20 | [CLIs with clap](20-clis-with-clap/theory.md) | a JSON Lines query tool: derive, subcommands, `FromStr` and `ValueEnum` arguments, exit codes, pipes and colors, `anyhow`, completions, `assert_cmd` and `trycmd` tests |
 | 21 | unsafe and FFI | raw pointers, calling C, `bindgen`, `cbindgen` |
 | 22 | Capstone | an async TLS chat server with tokio and rustls |

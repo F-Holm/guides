@@ -1,0 +1,20 @@
+[package]
+name = "jl"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Query JSON Lines files"
+publish = false
+
+[dependencies]
+anstream = "1.0.1"
+anstyle = "1.0.15"
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive", "env", "wrap_help"] }
+clap_complete = "4.6.12"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+assert_cmd = "2.2.2"
+predicates = "3.1.4"
+trycmd = "1.2.1"

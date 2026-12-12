@@ -1,0 +1,6 @@
+{"time": "10:00:01", "level": "info", "msg": "started", "port": 8080}
+{"time": "10:00:02", "level": "info", "msg": "request", "status": 200, "ms": 12, "user": {"name": "ana"}}
+{"time": "10:00:03", "level": "warn", "msg": "slow query", "ms": 950}
+{"time": "10:00:04", "level": "error", "msg": "request", "status": 500, "ms": 31, "user": {"name": "bob"}}
+Segmentation fault (just kidding)
+{"time": "10:00:06", "level": "info", "msg": "request", "status": 404, "ms": 3, "user": {"name": "ana"}}
