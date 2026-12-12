@@ -62,7 +62,7 @@ git --version
 git config --global --list
 ```
 
-## Planned exercises
+## Exercises
 
 | # | Exercise | Topics |
 |---|----------|--------|

@@ -1,6 +1,6 @@
 # Bash
 
-> **Status: planned.** This README lists the dependencies and the planned exercises. The exercises will follow the same layout as the [C guide](../c/README.md), with scripts and their bats tests in each `solution/`.
+> **Status: in progress.** Exercises with a link are complete; the others are coming.
 
 A guide to Bash 5 scripting: the shell's syntax and expansions, writing robust scripts, text processing, processes and signals, networking and cryptography from the command line, linting with shellcheck, testing with bats, and debugging.
 

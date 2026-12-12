@@ -15,7 +15,7 @@ The guides cover more than the language syntax. They also cover everything you n
 | [Python](python/README.md) | Planned | venv & uv, pytest, asyncio, FastAPI, cryptography |
 | [SQL](sql/README.md) | Planned | PostgreSQL, query plans, transactions, pgcrypto |
 | [MongoDB](mongodb/README.md) | Planned | mongosh, aggregation, schema design, drivers |
-| [Bash](bash/README.md) | Planned | scripting, text processing, shellcheck, bats |
+| [Bash](bash/README.md) | In progress | scripting, text processing, shellcheck, bats |
 | [PowerShell](powershell/README.md) | Planned | object pipeline, modules, Pester, .NET crypto |
 | [Docker](docker/README.md) | Planned | Dockerfiles, multi-stage builds, Compose, security |
 | [Git](git/README.md) | Complete | internals, branching, history rewriting, signing |
