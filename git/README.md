@@ -68,7 +68,7 @@ git config --global --list
 | # | Exercise | Topics |
 |---|----------|--------|
 | 01 | [First steps](01-first-steps/theory.md) | `init`, `add`, `commit`, `status`, `diff`, `log`, the staging area, `add -p`, `.gitignore` |
-| 02 | The object model | blobs, trees, commits, refs, `cat-file`, `hash-object` |
+| 02 | [The object model](02-the-object-model/theory.md) | blobs, trees, commits, tags and refs; `cat-file`, `hash-object`, `mktree`, `commit-tree`; reading an object without Git |
 | 03 | Branching | branches as pointers, `switch`, `HEAD`, detached HEAD |
 | 04 | Merge vs rebase | fast-forward, three-way merges, conflicts, `rebase` |
 | 05 | Remotes | `clone`, `fetch`, `pull`, `push`, tracking branches |
