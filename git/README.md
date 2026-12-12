@@ -79,6 +79,6 @@ git config --global --list
 | 09 | [Hooks](09-hooks/theory.md) | `pre-commit`, `commit-msg` and `pre-push`, checking the index, `core.hooksPath`, limits |
 | 10 | [Configuration and aliases](10-configuration-and-aliases/theory.md) | config levels, `includeIf`, aliases, `.gitattributes` and line endings, `.gitignore` |
 | 11 | [Submodules and subtrees](11-submodules-and-subtrees/theory.md) | adding, updating, changing and removing them; which one to use |
-| 12 | Signed commits | GPG and SSH signing, `verify-commit`, allowed signers |
+| 12 | [Signed commits](12-signed-commits/theory.md) | SSH and GPG signing, `verify-commit`, allowed signers, signed tags, auditing a history |
 | 13 | Workflows | trunk-based development, feature branches, Conventional Commits |
 | 14 | Capstone | recover and clean up the history of a broken repository |
