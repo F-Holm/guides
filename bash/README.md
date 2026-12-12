@@ -14,7 +14,7 @@ A guide to Bash 5 scripting: the shell's syntax and expansions, writing robust s
 | `bats` (bats-core) | testing scripts |
 | `jq` | processing JSON |
 | `bashdb` (optional) | a debugger with breakpoints (14) |
-| `curl`, `netcat` | networking |
+| `curl`, `netcat`, `socat`, `ss`, `dig` | networking |
 | `openssl`, `gnupg`, `openssh-client` | cryptography from the command line |
 
 ### Dev container (recommended)
@@ -38,14 +38,15 @@ To install the tools on your own machine instead, follow the steps below.
 ```sh
 sudo apt update
 sudo apt install bash coreutils grep sed gawk shellcheck shfmt bats jq curl \
-                 netcat-openbsd openssl gnupg openssh-client
+                 netcat-openbsd socat iproute2 bind9-dnsutils \
+                 openssl gnupg openssh-client
 ```
 
 **Fedora**
 
 ```sh
 sudo dnf install bash coreutils grep sed gawk ShellCheck shfmt bats jq curl \
-                 nmap-ncat openssl gnupg2 openssh-clients
+                 netcat socat iproute bind-utils openssl gnupg2 openssh-clients
 ```
 
 **macOS** (Homebrew)
@@ -53,7 +54,7 @@ sudo dnf install bash coreutils grep sed gawk ShellCheck shfmt bats jq curl \
 macOS ships Bash 3.2 and BSD tools. Install the GNU versions; the exercises assume them:
 
 ```sh
-brew install bash coreutils grep gnu-sed gawk shellcheck shfmt bats-core jq netcat gnupg
+brew install bash coreutils grep gnu-sed gawk shellcheck shfmt bats-core jq netcat socat gnupg
 # Use the new bash: run scripts with #!/usr/bin/env bash, and keep Homebrew first in PATH.
 ```
 

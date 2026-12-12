@@ -23,7 +23,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends \
         bash bash-completion coreutils grep sed gawk findutils diffutils procps psmisc \
         shellcheck shfmt bats jq \
-        curl netcat-openbsd ca-certificates \
+        curl netcat-openbsd socat iproute2 bind9-dnsutils ca-certificates \
         openssl gnupg openssh-client \
         man-db manpages less git sudo file xxd \
  && rm -rf /var/lib/apt/lists/*
