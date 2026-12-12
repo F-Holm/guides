@@ -70,7 +70,7 @@ git config --global --list
 | 01 | [First steps](01-first-steps/theory.md) | `init`, `add`, `commit`, `status`, `diff`, `log`, the staging area, `add -p`, `.gitignore` |
 | 02 | [The object model](02-the-object-model/theory.md) | blobs, trees, commits, tags and refs; `cat-file`, `hash-object`, `mktree`, `commit-tree`; reading an object without Git |
 | 03 | [Branching](03-branching/theory.md) | branches as pointers, `switch`, carrying changes along, `HEAD`, detached `HEAD` |
-| 04 | Merge vs rebase | fast-forward, three-way merges, conflicts, `rebase` |
+| 04 | [Merge vs rebase](04-merge-vs-rebase/theory.md) | fast-forward, three-way merges, conflicts, `rebase`, `--no-ff` |
 | 05 | Remotes | `clone`, `fetch`, `pull`, `push`, tracking branches |
 | 06 | Rewriting history | `commit --amend`, interactive rebase, `reset`, `revert` |
 | 07 | Stash and worktrees | `stash`, `worktree` |
