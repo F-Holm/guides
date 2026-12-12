@@ -21,7 +21,7 @@ third_party/
 
 # Debugging and profiling artifacts
 core
-core.*
+core.[0-9]*
 vgcore.*
 *.dSYM/
 compile_commands.json

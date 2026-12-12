@@ -8,7 +8,7 @@ target/
 
 # Debugging artifacts
 core
-core.*
+core.[0-9]*
 *.dSYM/
 
 # Editors
