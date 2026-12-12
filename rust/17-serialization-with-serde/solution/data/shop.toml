@@ -1,0 +1,23 @@
+name = "shop"
+version = "1.4.2"
+timeout = "90s"
+listen = "127.0.0.1:8080"
+
+[env]
+LOG = "info"
+GREETING = "it's open"
+
+[[service]]
+kind = "http"
+port = 8080
+routes = ["/", "/cart"]
+tls = true
+
+[[service]]
+kind = "worker"
+queue = "emails"
+
+[[service]]
+kind = "cron"
+schedule = "0 3 * * *"
+command = "backup --all"

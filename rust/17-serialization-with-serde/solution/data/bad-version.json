@@ -1,0 +1,6 @@
+{
+  "name": "shop",
+  "version": 1.4,
+  "timeout": 30,
+  "listen": "127.0.0.1:8080"
+}
