@@ -1,8 +1,6 @@
 # Git
 
-> **Status: in progress.** Exercises with a link are complete; the others are coming.
-
-A guide to Git, from the first commit to its internals: the object model, branching, merging and rebasing, remotes, rewriting history, finding bugs with bisect, hooks, submodules, signed commits, and team workflows.
+A complete guide to Git, from the first commit to its internals: the object model, branching, merging and rebasing, remotes, rewriting history, finding bugs with bisect, hooks, submodules, signed commits, and team workflows.
 
 ## Dependencies
 

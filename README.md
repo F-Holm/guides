@@ -18,7 +18,7 @@ The guides cover more than the language syntax. They also cover everything you n
 | [Bash](bash/README.md) | Planned | scripting, text processing, shellcheck, bats |
 | [PowerShell](powershell/README.md) | Planned | object pipeline, modules, Pester, .NET crypto |
 | [Docker](docker/README.md) | Planned | Dockerfiles, multi-stage builds, Compose, security |
-| [Git](git/README.md) | In progress | internals, branching, history rewriting, signing |
+| [Git](git/README.md) | Complete | internals, branching, history rewriting, signing |
 | [GitHub CLI](github/README.md) | Planned | `gh` for repos, issues, PRs, Actions, API |
 
 ## Layout

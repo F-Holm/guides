@@ -10,7 +10,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends unminimize \
  && yes | unminimize \
  && apt-get install -y --no-install-recommends \
-        git git-man git-lfs gnupg openssh-client \
+        git git-man git-lfs git-filter-repo gnupg openssh-client \
         man-db less nano vim-tiny bash-completion shellcheck \
         perl curl ca-certificates make sudo \
  && rm -rf /var/lib/apt/lists/*
