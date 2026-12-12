@@ -1,8 +1,6 @@
 # Rust
 
-> **Status: in progress.** Exercises with a link are complete; the others are coming.
-
-A guide to Rust (edition 2024): the language, Cargo and the crates ecosystem, testing, debugging, async networking with tokio and axum, cryptography with RustCrypto, and TLS with rustls.
+A complete guide to Rust (edition 2024): the language, Cargo and the crates ecosystem, testing, debugging, async networking with tokio and axum, cryptography with RustCrypto, and TLS with rustls.
 
 ## Dependencies
 
@@ -12,9 +10,11 @@ A guide to Rust (edition 2024): the language, Cargo and the crates ecosystem, te
 | `cargo`, `rustc` | build system, package manager and compiler |
 | `clippy`, `rustfmt` | linting and formatting |
 | `gdb`, `lldb` (`rust-gdb`, `rust-lldb`) | debuggers with Rust pretty-printers |
-| a C toolchain, `pkg-config` | linking, and the FFI exercise |
+| a C toolchain, `make`, `pkg-config` | linking, `aws-lc-rs` (19, 22), and the FFI exercise (21) |
+| `valgrind` | leaks and invalid memory (10, 21) |
+| `bindgen` (needs libclang), `cbindgen`, Miri (nightly) | the FFI exercise (21) |
 | `cargo-nextest`, `cargo-audit`, `tokio-console` | faster tests, vulnerability checks, async debugging |
-| `openssl` CLI, `curl`, `netcat` | testing crypto output and servers |
+| `openssl` CLI, `curl`, `netcat`, `ss`, `xxd` | testing crypto output and servers |
 
 Crates (tokio, axum, serde, clap, sha2, aes-gcm, ed25519-dalek, rustls, ...) are downloaded by Cargo; nothing to install by hand.
 
@@ -27,7 +27,7 @@ This unit's [dev container](.devcontainer/devcontainer.json) has every tool abov
 
 Notes:
 
-- The image is the official Rust dev container (Debian), plus gdb, lldb, `cargo-nextest`, `cargo-audit` and `tokio-console`. Those three are compiled during the first build, which therefore takes several minutes.
+- The image is the official Rust dev container (Debian), plus gdb, lldb, valgrind, a nightly toolchain with Miri, `cargo-nextest`, `cargo-audit`, `tokio-console`, `bindgen` and `cbindgen`. Those five are compiled during the first build, which therefore takes several minutes.
 - The workspace runs clippy on save, and has launch configurations for lldb (CodeLLDB, which builds the crate of the open file first) and gdb. rust-analyzer's **Debug** buttons above `main` and each test also work.
 
 To install the tools on your own machine instead, follow the steps below.
@@ -38,14 +38,14 @@ To install the tools on your own machine instead, follow the steps below.
 
 ```sh
 sudo apt update
-sudo apt install build-essential pkg-config gdb lldb openssl curl netcat-openbsd
+sudo apt install build-essential pkg-config gdb lldb valgrind libclang-dev openssl curl netcat-openbsd iproute2 xxd
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
 **Fedora**
 
 ```sh
-sudo dnf install gcc make pkgconf-pkg-config gdb lldb openssl curl nmap-ncat
+sudo dnf install gcc make pkgconf-pkg-config gdb lldb valgrind clang-devel openssl curl nmap-ncat iproute vim-common
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
@@ -60,7 +60,8 @@ brew install rustup && rustup-init
 
 ```sh
 rustup component add clippy rustfmt rust-src
-cargo install cargo-nextest cargo-audit tokio-console
+cargo install cargo-nextest cargo-audit tokio-console bindgen-cli cbindgen
+rustup toolchain install nightly --profile minimal -c miri -c rust-src    # next to stable, only for Miri
 ```
 
 ### Check your setup
