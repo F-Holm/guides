@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# commit-msg: $1 is the file with the message.
+# TODO: exit with something other than 0 to refuse.
+exit 0

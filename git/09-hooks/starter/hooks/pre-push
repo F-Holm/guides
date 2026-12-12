@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# pre-push: $1 is the remote's name, and $2 its URL. Reads lines from stdin:
+# LOCAL_REF LOCAL_HASH REMOTE_REF REMOTE_HASH
+# TODO: exit with something other than 0 to refuse.
+exit 0

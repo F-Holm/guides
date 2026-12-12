@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# pre-commit: checks what is going to be committed, which is the INDEX. The files
+# of the working tree can be different.
+set -uo pipefail
+max_bytes=1000000
+status=0
+problem() { echo "pre-commit: $*" >&2; status=1; }
+
+# The first commit has no HEAD to compare with: use the empty tree.
+if git rev-parse --verify --quiet HEAD > /dev/null; then
+    against=HEAD
+else
+    against=$(git hash-object -t tree /dev/null)
+fi
+
+# Conflict markers, and spaces at the end of the lines that were added.
+git diff-index --check --cached "$against" -- >&2 || problem "fix the lines above"
+
+# Added, copied, modified and renamed files; -z, because names can have spaces.
+while IFS= read -r -d '' file; do
+    size=$(git cat-file -s ":$file")
+    if [ "$size" -gt "$max_bytes" ]; then
+        problem "$file is too big ($size bytes)"
+        continue
+    fi
+    if git show ":$file" | grep -e '-----BEGIN .*PRIVATE KEY-----' > /dev/null; then
+        problem "$file contains a private key"
+    fi
+    if [[ $file == *.sh ]] && ! git show ":$file" | bash -n; then
+        problem "$file has a syntax error"
+    fi
+done < <(git diff-index --cached --name-only --diff-filter=ACMR -z "$against" --)
+
+exit "$status"

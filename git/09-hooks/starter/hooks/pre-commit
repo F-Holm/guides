@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# pre-commit: runs before the message is asked for. No arguments.
+# TODO: exit with something other than 0 to refuse.
+exit 0

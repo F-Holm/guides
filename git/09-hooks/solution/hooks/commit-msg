@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# commit-msg: $1 is the file with the message.
+set -uo pipefail
+types='feat|fix|docs|style|refactor|perf|test|build|ci|chore'
+
+# Without the comments that Git adds for the editor.
+mapfile -t lines < <(git stripspace --strip-comments < "$1")
+subject=${lines[0]-}
+
+# Messages that Git writes itself.
+case $subject in
+    "Merge "* | "Revert "* | "fixup! "* | "squash! "* | "amend! "*) exit 0 ;;
+esac
+
+refuse() {
+    printf '%s\n' "commit-msg: $1" "  $subject" "Expected: type(scope): description" \
+        "Types: ${types//|/, }" "Your message is in $2" >&2
+    exit 1
+}
+pattern="^($types)(\([a-z0-9-]+\))?!?: [^ ].*$"
+[[ $subject =~ $pattern ]] || refuse "the first line is not a Conventional Commit" "$1"
+[ "${#subject}" -le 72 ] || refuse "the first line has ${#subject} characters (maximum: 72)" "$1"
+[ -z "${lines[1]-}" ] || refuse "the second line must be blank" "$1"

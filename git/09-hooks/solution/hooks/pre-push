@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# pre-push: $1 is the remote's name. Reads lines from stdin:
+# LOCAL_REF LOCAL_HASH REMOTE_REF REMOTE_HASH
+set -uo pipefail
+remote=$1
+status=0
+
+while read -r local_ref local_hash remote_ref remote_hash; do
+    # A hash of zeros means that there is nothing on that side.
+    [[ $local_hash =~ ^0+$ ]] && continue                       # deleting a branch
+    if [[ $remote_hash =~ ^0+$ ]]; then
+        range=("$local_hash" --not "--remotes=$remote")         # a new branch
+    else
+        range=("$remote_hash..$local_hash")
+    fi
+    unfinished=$(git log --format='  %h %s' --extended-regexp --regexp-ignore-case \
+        --grep='^(wip|fixup!|squash!|amend!)' "${range[@]}") || status=1
+    if [ -n "$unfinished" ]; then
+        printf '%s\n' "pre-push: $local_ref -> $remote_ref has unfinished commits:" "$unfinished" >&2
+        status=1
+    fi
+done
+
+exit "$status"
