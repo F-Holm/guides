@@ -80,7 +80,7 @@ Without `DIR`, they test the reference solution. All the scripts pass `shellchec
 | 01 | [Shell basics](01-shell-basics/theory.md) | commands, navigation, files and permissions, globs and braces, uncomfortable names, help and `man` |
 | 02 | [Variables and quoting](02-variables-and-quoting/theory.md) | assignment, the environment, word splitting, kinds of quotes, `"$@"`, shellcheck |
 | 03 | [Expansions](03-expansions/theory.md) | parameter, command, arithmetic, brace and tilde expansion, default values, `printf` |
-| 04 | Conditionals and tests | `if`, `[[ ]]`, `case`, string and file tests |
+| 04 | [Conditionals and tests](04-conditionals-and-tests/theory.md) | `if`, `[[ ]]`, `(( ))`, `case`, string and file tests, regular expressions, validating input |
 | 05 | Loops | `for`, `while`, `until`, reading files line by line |
 | 06 | Functions | arguments, `local`, return values, libraries with `source` |
 | 07 | Arrays | indexed and associative arrays, `mapfile` |
