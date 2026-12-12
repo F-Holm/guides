@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# invoice.sh FILE: prints an invoice. Each line is UNITS CENTS NAME.
+# IT HAS FOUR BUGS.
+
+money() { # money CENTS: 1250 -> 12.50
+    printf '%d.%02d' $(($1 / 100)) $(($1 % 100))
+}
+
+dots() { # dots N: a line of N dots
+    for ((i = 0; i < $1; i++)); do
+        printf '.'
+    done
+}
+
+total=0
+units=()
+cents=()
+names=()
+cat "$1" | while read -r u c name; do
+    units+=("$u")
+    cents+=("$c")
+    names+=("$name")
+done
+
+for ((i = 0; i < ${#names[@]}; i++)); do
+    amount=$((units[i] * cents[i]))
+    total=$((total + amount))
+    printf '%s %s ' "${units[i]}" "${names[i]}"
+    dots $((20 - ${#names[i]}))
+    printf ' %s\n' "$(money "$amount")"
+done
+echo "Total: $(money "$total")"

@@ -1,0 +1,4 @@
+2 150 pencil
+08 99 eraser
+1 1205 big notebook
+10 5 clip
