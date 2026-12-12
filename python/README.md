@@ -92,7 +92,7 @@ uv run python -m pytest
 | 01 | [The interpreter and virtual environments](01-interpreter-and-virtual-environments/theory.md) | the REPL, `python -m`, `sys.path`, `venv`, `pip`, tracebacks |
 | 02 | [Packaging](02-packaging/theory.md) | `pyproject.toml`, `uv`, lock files, the `src` layout, entry points, data files, wheels |
 | 03 | [Syntax and data types](03-syntax-and-data-types/theory.md) | numbers and `Decimal`, strings, lists, tuples, dicts, sets, comprehensions, `match` |
-| 04 | Functions and closures | arguments, `*args`/`**kwargs`, closures, decorators |
+| 04 | [Functions and closures](04-functions-and-closures/theory.md) | kinds of parameters, closures, `nonlocal`, decorators, `functools`, `inspect.signature` |
 | 05 | Classes and dataclasses | OOP, dunder methods, `dataclasses`, `enum` |
 | 06 | Exceptions and context managers | `try`/`except`, exception groups, `with`, `contextlib` |
 | 07 | Iterators and generators | the iterator protocol, `yield`, `itertools` |
