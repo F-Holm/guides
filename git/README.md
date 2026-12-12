@@ -1,6 +1,6 @@
 # Git
 
-> **Status: planned.** This README lists the dependencies and the planned exercises. The exercises will follow the same layout as the [C guide](../c/README.md). Each `solution/` will hold a script that rebuilds the expected repository state, plus notes.
+> **Status: in progress.** Exercises with a link are complete; the others are coming.
 
 A guide to Git, from the first commit to its internals: the object model, branching, merging and rebasing, remotes, rewriting history, finding bugs with bisect, hooks, submodules, signed commits, and team workflows.
 
@@ -67,7 +67,7 @@ git config --global --list
 
 | # | Exercise | Topics |
 |---|----------|--------|
-| 01 | First steps | `init`, `add`, `commit`, `status`, `diff`, `log`, the staging area |
+| 01 | [First steps](01-first-steps/theory.md) | `init`, `add`, `commit`, `status`, `diff`, `log`, the staging area, `add -p`, `.gitignore` |
 | 02 | The object model | blobs, trees, commits, refs, `cat-file`, `hash-object` |
 | 03 | Branching | branches as pointers, `switch`, `HEAD`, detached HEAD |
 | 04 | Merge vs rebase | fast-forward, three-way merges, conflicts, `rebase` |
