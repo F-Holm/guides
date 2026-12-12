@@ -15,5 +15,5 @@ done
 names=$(ls "$dest") # before creating the index
 printf '%s\n' "$title" "$names" > "$dest/index.txt"
 
-echo "$title: $# files"                        # double quotes: variables are replaced
+echo "$title: $# files"                      # double quotes: variables are replaced
 echo "It's done. The price is \$5 for each." # except if the $ is escaped
