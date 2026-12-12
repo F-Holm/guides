@@ -91,7 +91,7 @@ rust-gdb --version && rust-lldb --version
 | 15 | [tokio server](15-tokio-server/theory.md) | a pub/sub broker: a task per connection, `Framed`/`LinesCodec`, `select!` per connection, `broadcast` fan-out and lagging, slow consumers, limits, `CancellationToken`/`TaskTracker` shutdown, load testing |
 | 16 | [HTTP with axum](16-http-with-axum/theory.md) | a URL shortener: routing, extractors, JSON with serde, `IntoResponse` errors and custom extractors, `from_fn` middleware, tower-http layers (trace, request id, timeout, body limit), `oneshot` tests |
 | 17 | [Serialization with serde](17-serialization-with-serde/theory.md) | a configuration converter: derives and attributes, enum representations, `with` modules, a hand-written `Visitor`, a `Serializer` for environment variables, borrowing, JSON/TOML/postcard |
-| 18 | Cryptography with RustCrypto | `sha2`, `hmac`, `aes-gcm`, `argon2`, `ed25519-dalek` |
+| 18 | [Cryptography with RustCrypto](18-cryptography-with-rustcrypto/theory.md) | file encryption and signing: `sha2`, `hmac`, constant-time comparison, `aes-gcm` in chunks (STREAM), `argon2`, `ed25519-dalek` with PEM keys, `zeroize`, checks against OpenSSL |
 | 19 | TLS with rustls | `tokio-rustls`, certificates, client verification |
 | 20 | CLIs with clap | arguments, subcommands, exit codes |
 | 21 | unsafe and FFI | raw pointers, calling C, `bindgen`, `cbindgen` |
