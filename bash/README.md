@@ -71,7 +71,7 @@ Each `solution/` has its tests, written for [bats](https://bats-core.readthedocs
 DIR=~/scratch/tidy bats 01-shell-basics/solution/tidy.bats
 ```
 
-Without `DIR`, they test the reference solution. All the scripts pass `shellcheck`, and are formatted with `shfmt`, which reads the style from [`.editorconfig`](.editorconfig).
+Without `DIR`, they test the reference solution. All the scripts pass `shellcheck`, and are formatted with `shfmt`, which reads the style from [`.editorconfig`](.editorconfig). [`.shellcheckrc`](.shellcheckrc) has the options of `shellcheck`.
 
 ## Planned exercises
 
@@ -82,7 +82,7 @@ Without `DIR`, they test the reference solution. All the scripts pass `shellchec
 | 03 | [Expansions](03-expansions/theory.md) | parameter, command, arithmetic, brace and tilde expansion, default values, `printf` |
 | 04 | [Conditionals and tests](04-conditionals-and-tests/theory.md) | `if`, `[[ ]]`, `(( ))`, `case`, string and file tests, regular expressions, validating input |
 | 05 | [Loops](05-loops/theory.md) | `for`, `while`, `until`, reading files line by line, pipes and subshells, retrying a command |
-| 06 | Functions | arguments, `local`, return values, libraries with `source` |
+| 06 | [Functions](06-functions/theory.md) | arguments, `local`, return values, references, libraries with `source`, the shape of a script |
 | 07 | Arrays | indexed and associative arrays, `mapfile` |
 | 08 | Exit codes and strict mode | `$?`, `set -euo pipefail` and its pitfalls, `||`/`&&` |
 | 09 | Redirection and pipes | file descriptors, here documents, process substitution |
